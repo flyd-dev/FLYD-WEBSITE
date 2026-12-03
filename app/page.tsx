@@ -16,13 +16,18 @@ import { type FlydIconName } from '@/components/FlydIcon';
 import SystemBane from '@/components/SystemBane';
 import UtvidendeHero from '@/components/UtvidendeHero';
 import ForhandslastBilde from '@/components/ForhandslastBilde';
-import { kombinerbareTjenester, uavhengigeTjenester, serviceUrl } from '@/data/services';
+import { FloydFigur } from '@/components/Floyd';
+import { kombinerbareTjenester, uavhengigeTjenester, serviceUrl, visibleServices } from '@/data/services';
+import { floyd } from '@/data/floyd';
 import { sisteRad } from '@/lib/tjenesterutenett';
 import { stats } from '@/data/stats';
 import { fremhevetKundehistorie, kundehistoriePath, kundehistorierPath } from '@/data/kundehistorier';
 
 // Siste rad i tjenesterutenettet: revisjon i egen bred rad, eller ved siden av den siste tjenesten.
 const tjenesteRad = sisteRad(kombinerbareTjenester.length);
+
+// Floyd-seksjonen lenker til AI-siden og vises bare når den er publisert.
+const aiTjeneste = visibleServices.find((s) => s.slug === 'ai');
 
 const whyFlyd: { icon: FlydIconName; text: string }[] = [
   { icon: 'samme-tak', text: 'Regnskap, revisjon, rådgivning og teknologi' },
@@ -215,6 +220,38 @@ export default function HomePage() {
           </div>
         </Container>
       </Section>
+
+      {/* FLOYD – AI-assistenten vår. Lys mint mellom tjenestene (Sand) og «Hvorfor Flyd»
+          (Petrol). Korall-sirkelen er sidens aksentflate, og Floyd står på kanten ned
+          mot Petrol-seksjonen, derfor ingen bunnmarg. */}
+      {aiTjeneste && (
+        <Section tone="lysmint" id="floyd" className="overflow-hidden !pb-0">
+          <Container>
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
+              <div className="lg:col-span-6 lg:self-center lg:pb-28" data-reveal>
+                <Eyebrow>{floyd.forside.kicker}</Eyebrow>
+                <h2 className="mt-5 font-display text-display-lg font-semibold">
+                  {floyd.forside.tittel}{' '}
+                  {/* Rust er bare for stor tekst på lys bunn (4,2:1 på Lys mint). */}
+                  <span className="text-flyd-rust">{floyd.forside.aksent}</span>
+                </h2>
+                <p className="mt-6 max-w-xl text-[17px] leading-[1.65] text-flyd-skifer">{floyd.forside.tekst}</p>
+                <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+                  <ButtonLink href={floyd.lenke} variant="primary" withArrow>
+                    {floyd.forside.knapp}
+                  </ButtonLink>
+                  <TextLink href={`/kontakt?tema=${encodeURIComponent(aiTjeneste.tema.toLowerCase())}`}>
+                    {floyd.forside.demo}
+                  </TextLink>
+                </div>
+              </div>
+              <div className="lg:col-span-6">
+                <FloydFigur boble={floyd.forside.boble} />
+              </div>
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* HVORFOR FLYD – Petrol som seksjonsskille */}
       <Section tone="petrol" flyt>

@@ -10,6 +10,10 @@ import type { FlydIconName } from '@/components/FlydIcon';
  * tjenestekortene, og «Fra idé til drift» under «Hvorfor Flyd» er tatt ut fordi
  * tjenesteoverskriften sier det samme.
  *
+ * Floyd (des. 2026): AI-assistenten vår har fått navn og figur på siden – som den som
+ * svarer i samtalen, i en egen seksjon (`floyd`, erstatter «Vår egen AI», anker #floyd)
+ * og i spørsmål og svar. Se også data/floyd.ts.
+ *
  * Publisert 9.11.2026 med mildere tekst enn skissen: ingen «gratis AI-sjekk», «fast
  * pris», «45 minutter» eller tidsangivelser, og personvernsvaret er generelt (ikke at
  * dataene «ikke brukes til å trene andres modeller»). Legg ikke inn slike løfter før
@@ -21,7 +25,7 @@ export const ai = {
   meta: {
     title: 'AI og automatisering for bedrifter',
     description:
-      'Vi kobler AI til systemene og dataene dere bruker hver dag, og bygger AI-assistenter og agenter som gjør ferdig oppgaver. Fra kartlegging til drift.',
+      'AI koblet til systemene og dataene dere bruker hver dag. Møt Floyd, AI-assistenten vi bygde til oss selv først – nå setter vi ham opp hos dere.',
   },
 
   topp: {
@@ -33,9 +37,12 @@ export const ai = {
       'Vi kobler AI til ERP, CRM, dokumenter og e-post, og lager assistenter og agenter som gjør ferdig oppgaver. Dere beholder kontrollen hele veien.',
   },
 
-  /** Illustrasjonen ved siden av problemet («koblingen til virkeligheten»). Ingen tall eller kundedata. */
+  /**
+   * Illustrasjonen ved siden av problemet («koblingen til virkeligheten»): det er
+   * Floyd som svarer. Ingen tall eller kundedata.
+   */
   samtale: {
-    etikett: 'Illustrasjon – AI-assistent',
+    etikett: 'Illustrasjon – Floyd',
     meldinger: [
       { fra: 'du', tekst: 'Hvilke prosjekter går med lavere margin enn budsjettert?' },
       {
@@ -131,23 +138,27 @@ export const ai = {
     ] as { ikon: FlydIconName; tittel: string; tekst: string }[],
   },
 
-  egenAi: {
-    kicker: 'Vår egen AI',
-    tittel: 'Vi bygde den for oss selv først.',
+  /**
+   * Floyd, AI-assistenten vår (des. 2026). Erstatter «Vår egen AI»: samme budskap,
+   * nå med navn og figur. Tekstene er fra salgspresentasjonen «Floyd som produkt».
+   * Spørsmålene i boblene er eksempler fra presentasjonen, ikke det samme som
+   * spørsmålet i samtalen over (marginer per prosjekt).
+   */
+  floyd: {
+    kicker: 'Møt Floyd',
+    tittel: 'Kollegaen som aldri må lete etter tallene.',
+    ingress: 'Vi bygde Floyd til oss selv først. Nå tar vi ham med til dere.',
     tekst: [
-      'Vår egen AI-assistent jobber i forretningssystemet, dokumentene, e-posten, kalenderen og rapportene våre. Den lager tilbud fra kalkylen, setter opp ordreutkast, fører timer, skriver dokumenter og svarer på spørsmål om tallene.',
-      'Alt vi har lært av det, tar vi med inn i prosjektene våre.',
+      'Floyd er AI-assistenten vår. Dere spør med vanlige ord, og Floyd henter tallene fra regnskapet, prosjektene, rapportene og e-posten og setter dem sammen til ett svar – som tekst, tabell, graf eller dashbord, med kilden oppgitt.',
+      'For oss i Flyd har det gitt en helt ny arbeidshverdag: vi sparer mye tid og får fram innsikt raskt. Nå kobler vi Floyd til systemene dere bruker.',
     ],
     lenke: 'Be om en demo',
-    flyt: {
-      tittel: 'Eksempel: et tilbud fra kalkylen',
-      steg: [
-        { tekst: 'Kalkylen lastes opp', merke: 'Inn' },
-        { tekst: 'Agenten lager tilbudet i deres profil', merke: 'AI' },
-        { tekst: 'Du leser gjennom forhåndsvisningen', merke: 'Kontroll' },
-        { tekst: 'Du trykker godkjenn', merke: 'Ferdig' },
-      ],
-    },
+    /** Spørsmålene i boblene, delt i to linjer hver. */
+    sporsmal: [
+      ['Hvordan går resultatet', 'mot budsjettet i år?'],
+      ['Hva står utestående', 'hos kundene våre nå?'],
+      ['Lag et dashbord over', 'omsetningen per måned'],
+    ],
   },
 
   prosess: {
@@ -178,12 +189,20 @@ export const ai = {
     tittel: 'Det mange lurer på',
     sporsmal: [
       {
+        q: 'Hvem er Floyd?',
+        a: 'Floyd er AI-assistenten vi bygde til oss selv i Flyd. Han henter tallene fra systemene og svarer med vanlige ord, med kilden oppgitt. Nå setter vi opp Floyd hos kunder også, koblet til systemene de bruker.',
+      },
+      {
         q: 'Trenger vi en IT-avdeling for å komme i gang?',
         a: 'Nei. Vi tar oss av det tekniske og sørger for at løsningen passer til hvordan dere jobber.',
       },
       {
         q: 'Er dataene våre trygge?',
         a: 'Sikkerhet og personvern er en del av løsningen fra starten. Før vi bygger noe, går vi sammen med dere gjennom hvilke data AI-en skal bruke, hvem som skal ha tilgang og hvor dataene behandles.',
+      },
+      {
+        q: 'Kan Floyd endre noe i systemene våre?',
+        a: 'Ikke uten at dere sier ja. Floyd ser bare det brukeren selv har tilgang til, og oppslag endrer ingenting. Alt som skal skrives, vises først og krever et klikk fra dere.',
       },
       {
         q: 'Hvilke systemer kan dere koble AI til?',

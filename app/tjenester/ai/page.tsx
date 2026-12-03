@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Check, Plus } from 'lucide-react';
+import { ArrowDown, Plus } from 'lucide-react';
 import Container from '@/components/Container';
 import Section from '@/components/Section';
 import Eyebrow from '@/components/Eyebrow';
@@ -10,6 +11,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import NumberedList from '@/components/NumberedList';
 import FlydIcon from '@/components/FlydIcon';
 import AiSamtale from '@/components/AiSamtale';
+import { FloydFigur, FloydHode } from '@/components/Floyd';
 import ClosingCta from '@/components/ClosingCta';
 import JsonLd from '@/components/JsonLd';
 import { UtkastBanner } from '@/components/Bekreft';
@@ -21,8 +23,9 @@ import { ai } from '@/data/ai';
 /**
  * AI og automatisering har egen side i stedet for TjenesteMal: et rent AI-budskap
  * til kampanjen, med bilde av folkene i toppen, en AI-samtale som illustrasjon ved
- * problemet, tjenestene, vår egen AI og spørsmål og svar. Tekstene står i
- * data/ai.ts. Status styres av tjenesten i data/services.ts.
+ * problemet (det er Floyd som svarer), tjenestene, Floyd (vår egen AI, #floyd) og
+ * spørsmål og svar. Tekstene står i data/ai.ts. Status styres av tjenesten i
+ * data/services.ts.
  */
 const tjeneste = visibleServices.find((s) => s.slug === 'ai');
 const utkast = tjeneste?.status === 'utkast';
@@ -91,6 +94,22 @@ export default function AiPage() {
                   Ring +47 480 19 958
                 </ButtonLink>
               </div>
+              {/* Snarvei ned til Floyd-seksjonen. Pille fordi den er en lenke. */}
+              <Link
+                href="#floyd"
+                className="group mt-8 inline-flex items-center gap-3 rounded-pille bg-flyd-lysmint py-1.5 pl-1.5 pr-5 text-[15px] leading-snug text-flyd-skog transition-colors duration-200 hover:bg-flyd-linje-mint active:bg-flyd-linje-mint"
+              >
+                <FloydHode className="h-9 w-9 bg-flyd-sand" />
+                <span>
+                  <span className="font-semibold">Nyhet:</span> møt Floyd,{' '}
+                  <span className="whitespace-nowrap">AI-assistenten</span> vår
+                </span>
+                <ArrowDown
+                  aria-hidden="true"
+                  strokeWidth={2}
+                  className="h-4 w-4 flex-shrink-0 text-flyd-petrol transition-transform duration-200 group-hover:translate-y-0.5"
+                />
+              </Link>
             </div>
             {tjeneste.image && (
               <div className="lg:col-span-5">
@@ -125,7 +144,7 @@ export default function AiPage() {
               <p className="mt-8 text-[17px] font-medium text-flyd-sand">{ai.problem.avslutning}</p>
             </div>
             <div className="lg:col-span-5 lg:col-start-8" data-reveal>
-              <AiSamtale etikett={ai.samtale.etikett} meldinger={ai.samtale.meldinger} />
+              <AiSamtale etikett={ai.samtale.etikett} meldinger={ai.samtale.meldinger} floyd />
             </div>
           </div>
         </Container>
@@ -181,53 +200,29 @@ export default function AiPage() {
         </Container>
       </Section>
 
-      {/* VÅR EGEN AI – mørk flate, et eksempel på flyten til høyre */}
-      <Section tone="skog" flyt>
+      {/* FLOYD – vår egen AI, nå med navn og figur. Skog, og Floyd står i Korall-sirkelen
+          (sidens aksentflate) på kanten ned mot Lys mint-seksjonen under, derfor ingen
+          bunnmarg. Ankeret #floyd brukes fra forsiden og nyhetsbrev. */}
+      <Section tone="skog" id="floyd" className="overflow-hidden !pb-0">
         <Container>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6" data-reveal>
-              <Eyebrow tone="dark">{ai.egenAi.kicker}</Eyebrow>
-              <h2 className="mt-5 font-display text-display-lg font-semibold text-flyd-sand">{ai.egenAi.tittel}</h2>
-              {ai.egenAi.tekst.map((t) => (
-                <p key={t} className="mt-6 max-w-xl text-[17px] leading-[1.65] text-flyd-dempet">
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-end lg:gap-16">
+            <div className="lg:col-span-6 lg:self-center lg:pb-28" data-reveal>
+              <Eyebrow tone="dark">{ai.floyd.kicker}</Eyebrow>
+              <h2 className="mt-5 font-display text-display-lg font-semibold text-flyd-sand">{ai.floyd.tittel}</h2>
+              <p className="mt-6 max-w-xl font-display text-ingress font-medium text-flyd-mint">{ai.floyd.ingress}</p>
+              {ai.floyd.tekst.map((t) => (
+                <p key={t} className="mt-5 max-w-xl text-[17px] leading-[1.65] text-flyd-dempet">
                   {t}
                 </p>
               ))}
               <div className="mt-10">
                 <ButtonLink href={kontakt} variant="secondary-dark">
-                  {ai.egenAi.lenke}
+                  {ai.floyd.lenke}
                 </ButtonLink>
               </div>
             </div>
-            <div className="lg:col-span-6" data-reveal>
-              <div className="rounded-bilde bg-flyd-petrol/70 p-5 sm:p-7">
-                <p className="text-[15px] font-medium text-flyd-dempet">{ai.egenAi.flyt.tittel}</p>
-                <ol className="mt-5 space-y-2">
-                  {ai.egenAi.flyt.steg.map((s, i) => {
-                    const siste = i === ai.egenAi.flyt.steg.length - 1;
-                    return (
-                      <li
-                        key={s.tekst}
-                        className={
-                          siste
-                            ? 'flex items-center justify-between gap-4 rounded-flis bg-flyd-sand px-5 py-4 text-flyd-skog'
-                            : 'flex items-center justify-between gap-4 rounded-flis bg-flyd-skog px-5 py-4 text-flyd-sand'
-                        }
-                      >
-                        <span className="text-[16px] leading-snug">{s.tekst}</span>
-                        <span
-                          className={`inline-flex flex-shrink-0 items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] ${
-                            siste ? 'text-flyd-petrol' : 'text-flyd-mint'
-                          }`}
-                        >
-                          {siste && <Check aria-hidden="true" strokeWidth={2.5} className="h-3.5 w-3.5" />}
-                          {s.merke}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ol>
-              </div>
+            <div className="lg:col-span-6">
+              <FloydFigur sporsmal={ai.floyd.sporsmal} />
             </div>
           </div>
         </Container>
