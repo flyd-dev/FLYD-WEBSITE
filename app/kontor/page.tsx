@@ -144,7 +144,7 @@ export default function KontorerPage() {
           <div className="border-t border-flyd-linje-sand pt-12 md:pt-16">
             <div className="max-w-2xl" data-reveal>
               <Eyebrow>Kontorene</Eyebrow>
-              <h2 className="mt-5 font-display text-display-lg font-semibold">Finn kontoret nærmest deg</h2>
+              <h2 className="mt-5 font-display text-display-lg font-semibold">Finn din kontaktperson og kontoret nærmest deg</h2>
               <p className={`mt-6 ${brod}`}>
                 Fra Forus i nord til Flekkefjord i sør. Samme tjenester og samme fagmiljø, uansett hvilket
                 kontor du hører til.
