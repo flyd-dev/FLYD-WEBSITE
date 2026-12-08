@@ -351,6 +351,38 @@ input, textarea, select, button {
   }
 }
 
+/* Floyd (components/Floyd.tsx): hopper opp i Korall-sirkelen når figuren kommer
+   til syne, og boblene spretter fram etterpå, én gang (FloydHopp setter data-hopp).
+   Ingen overgang på vei ned, bare opp. Ingenting går i løkke. */
+.floyd-figur {
+  transform-origin: 50% 100%;
+}
+[data-hopp="ned"] .floyd-figur {
+  transform: translateY(60%);
+}
+[data-hopp="opp"] .floyd-figur {
+  transition: transform 750ms cubic-bezier(0.34, 1.45, 0.64, 1) 150ms;
+}
+.floyd-boble {
+  transform-origin: 50% 100%;
+}
+[data-hopp="ned"] .floyd-boble {
+  opacity: 0;
+  transform: scale(0.7);
+}
+[data-hopp="opp"] .floyd-boble {
+  transition: opacity 250ms ease calc(700ms + var(--i, 0) * 180ms),
+    transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(700ms + var(--i, 0) * 180ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .floyd-figur,
+  .floyd-boble {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
 /* Forsidebildet driver langsomt (kun transform, så LCP påvirkes ikke). */
 .hero-drift {
   transform-origin: 70% 15%;
