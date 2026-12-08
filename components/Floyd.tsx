@@ -4,7 +4,7 @@ import { floyd } from '@/data/floyd';
 import FloydHopp from './FloydHopp';
 
 /**
- * Floyd i Korall-sirkelen (motivet fra salgspresentasjonen). Sirkelen er skåret
+ * Floyd i Korall-sirkelen (figuren fra Floyd-appen, se data/floyd.ts). Sirkelen er skåret
  * av nederst, så Floyd står på kanten av seksjonen. Seksjonen må derfor ha
  * `!pb-0` og figuren stå nederst i den.
  *
@@ -70,8 +70,7 @@ export function FloydFigur({
           width={floyd.bilde.width}
           height={floyd.bilde.height}
           priority={priority}
-          sizes="(min-width: 1024px) 240px, 52vw"
-          className="floyd-figur absolute inset-x-0 bottom-0 mx-auto h-auto w-[51%]"
+          className="floyd-figur absolute inset-x-0 bottom-0 mx-auto h-auto w-[54%]"
         />
       </div>
 
@@ -114,8 +113,7 @@ export function FloydHode({ className }: { className?: string }) {
         alt=""
         width={floyd.hode.width}
         height={floyd.hode.height}
-        sizes="56px"
-        className="mt-[8%] h-auto w-[78%]"
+        className="h-auto w-[84%]"
       />
     </span>
   );
