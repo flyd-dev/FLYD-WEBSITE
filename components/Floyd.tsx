@@ -12,24 +12,20 @@ import FloydHopp from './FloydHopp';
  * sirkelen og boblene spretter fram etterpå (`.floyd-figur`/`.floyd-boble` i
  * globals.css, styrt av `FloydHopp`). Står stille ved prefers-reduced-motion.
  *
- * - `boble`: det Floyd sier (forsiden), én linje per del.
- * - `sporsmal`: spørsmål til Floyd, i bobler over sirkelen (AI-siden, mørk bunn),
- *   hvert spørsmål delt i linjer.
+ * `sporsmal`: spørsmål til Floyd, i bobler over sirkelen (AI-siden, mørk bunn),
+ * hvert spørsmål delt i linjer.
  */
 export function FloydFigur({
-  boble,
   sporsmal,
   className,
   priority,
 }: {
-  boble?: string[];
   sporsmal?: string[][];
   className?: string;
   priority?: boolean;
 }) {
   return (
-    // Med snakkeboble får figuren litt luft over seg på smale skjermer, så boblen ikke dekker hodet.
-    <FloydHopp className={clsx('relative mx-auto w-full max-w-[460px]', boble && 'pt-8 sm:pt-0', className)}>
+    <FloydHopp className={clsx('relative mx-auto w-full max-w-[460px]', className)}>
       {sporsmal && sporsmal.length > 0 && (
         <ul
           aria-label={`Eksempler på spørsmål til ${floyd.navn}`}
@@ -73,19 +69,6 @@ export function FloydFigur({
           className="floyd-figur absolute inset-x-0 bottom-0 mx-auto h-auto w-[54%]"
         />
       </div>
-
-      {/* Hver del på egen linje, så boblen blir like bred som den lengste. */}
-      {boble && boble.length > 0 && (
-        <p className="floyd-boble absolute left-0 top-0 max-w-[75%] sm:max-w-[62%]">
-          <span className="inline-block rounded-kort rounded-br-[4px] bg-flyd-skog px-4 py-3 font-display text-[15px] font-semibold leading-[1.35] text-flyd-sand sm:px-5 sm:text-[17px]">
-            {boble.map((del) => (
-              <span key={del} className="block">
-                {del}
-              </span>
-            ))}
-          </span>
-        </p>
-      )}
     </FloydHopp>
   );
 }
