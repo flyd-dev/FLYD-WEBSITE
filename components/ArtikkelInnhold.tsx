@@ -25,6 +25,11 @@ export default function ArtikkelInnhold() {
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    // Brede artikler (Floyd-artikkelen) har innhold i hele bredden og ingen plass til listen.
+    if (document.querySelector('main [data-uten-innholdsliste]')) {
+      setPunkter([]);
+      return;
+    }
     const seksjoner = Array.from(document.querySelectorAll<HTMLElement>('main section[id]')).filter(
       (s) => !UTENFOR.has(s.id) && s.querySelector('h2'),
     );

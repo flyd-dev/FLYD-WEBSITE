@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import { Check } from 'lucide-react';
 import { FloydHode } from './Floyd';
 
-type Melding = { fra: 'du' | 'ai'; tekst: string; handling?: string };
+type Melding = { fra: 'du' | 'ai'; tekst: string; handling?: string; kilde?: string };
 
 /**
  * Illustrasjon av en AI-assistent på /tjenester/ai/ (ved siden av problemet): et Skog-kort med
@@ -10,7 +10,8 @@ type Melding = { fra: 'du' | 'ai'; tekst: string; handling?: string };
  * Det du skriver står i Petrol til høyre, svaret i Sand til venstre, og
  * «Godkjenn» viser at et menneske bestemmer. Står stille: ingen skriveeffekt.
  * Ingen tall eller kundedata i samtalen. Med `floyd` er det Floyd som svarer:
- * hodet hans står ved svarene, som i salgspresentasjonen.
+ * hodet hans står ved svarene, som i salgspresentasjonen. `kilde` er en liten linje
+ * under svaret som sier hvor tallene kommer fra (Floyd-artikkelen).
  */
 export default function AiSamtale({
   etikett,
@@ -59,6 +60,7 @@ export default function AiSamtale({
                   </span>
                 </span>
               )}
+              {m.kilde && <span className="mt-2 block text-[13px] leading-snug text-flyd-skifer">{m.kilde}</span>}
             </div>
           );
           if (m.fra === 'ai' && floyd) {

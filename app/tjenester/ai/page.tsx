@@ -15,7 +15,7 @@ import { FloydFigur, FloydHode } from '@/components/Floyd';
 import ClosingCta from '@/components/ClosingCta';
 import JsonLd from '@/components/JsonLd';
 import { UtkastBanner } from '@/components/Bekreft';
-import { ButtonLink } from '@/components/Button';
+import { ButtonLink, TextLink } from '@/components/Button';
 import { pageMetadata, siteUrl } from '@/lib/seo';
 import { serviceUrl, visibleServices } from '@/data/services';
 import { ai } from '@/data/ai';
@@ -215,10 +215,13 @@ export default function AiPage() {
                   {t}
                 </p>
               ))}
-              <div className="mt-10">
+              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
                 <ButtonLink href={kontakt} variant="secondary-dark">
                   {ai.floyd.lenke}
                 </ButtonLink>
+                <TextLink href={ai.floyd.artikkel.href} tone="dark">
+                  {ai.floyd.artikkel.tekst}
+                </TextLink>
               </div>
             </div>
             <div className="lg:col-span-6">
