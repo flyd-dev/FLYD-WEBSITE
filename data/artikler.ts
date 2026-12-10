@@ -9,6 +9,7 @@ import { arsavslutning } from './arsavslutning-sjekkliste';
 import { lonnEllerUtbytte } from './lonn-eller-utbytte';
 import { bokforingsregler2027 } from './bokforingsregler-2027';
 import { skattefrieGaverStyret } from './skattefrie-gaver-styret';
+import { floydArtikkel } from './floyd-ai-assistent';
 
 /**
  * Alle artikler under /artikler/. Oversikten (/artikler/) og sitemapen bygges
@@ -147,6 +148,16 @@ const alle: Artikkel[] = [
     published: skattefrieGaverStyret.published,
     modified: skattefrieGaverStyret.modified,
     bilde: skattefrieGaverStyret.hero,
+  },
+  {
+    slug: 'floyd-ai-assistent',
+    path: floydArtikkel.path,
+    title: floydArtikkel.h1,
+    ingress: floydArtikkel.description,
+    tema: 'AI og automatisering',
+    published: floydArtikkel.published,
+    modified: floydArtikkel.modified,
+    bilde: floydArtikkel.hero,
   },
 ];
 

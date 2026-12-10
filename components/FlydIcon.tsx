@@ -94,6 +94,35 @@ const icons = {
     ),
     dot: [7.5, 9.5],
   },
+  analyse: {
+    body: (
+      <>
+        <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+        <path d="M8 17v-4M12 17v-7M16 17v-3" />
+      </>
+    ),
+    dot: [18.5, 5.5],
+  },
+  regnskap: {
+    body: (
+      <>
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M3 9h18M9 9v11M13 13h4M13 17h2" />
+      </>
+    ),
+    dot: [4.5, 12.5],
+  },
+  /** Dokument (Lucide «file-text»), tegnet for Floyd-artikkelen. Punktumet står ved den korte linjen. */
+  dokument: {
+    body: (
+      <>
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+        <path d="M8 9h2M8 13h3M8 17h8" />
+      </>
+    ),
+    dot: [13.5, 11.5],
+  },
   epost: {
     body: (
       <>

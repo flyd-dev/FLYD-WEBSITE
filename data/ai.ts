@@ -153,6 +153,8 @@ export const ai = {
       'For oss i Flyd har det gitt en helt ny arbeidshverdag: vi sparer mye tid og får fram innsikt raskt. Nå kobler vi Floyd til systemene dere bruker.',
     ],
     lenke: 'Be om en demo',
+    /** Artikkelen om Floyd (/artikler/floyd-ai-assistent/), som lenker tilbake hit. */
+    artikkel: { href: '/artikler/floyd-ai-assistent/', tekst: 'Les artikkelen om Floyd' },
     /** Spørsmålene i boblene, delt i to linjer hver. */
     sporsmal: [
       ['Hvordan går resultatet', 'mot budsjettet i år?'],
