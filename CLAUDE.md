@@ -4,7 +4,7 @@ Nettsted for Flyd AS (regnskap, revisjon, rådgivning og teknologi, Sør-Vest-No
 
 ## Stack og oppsett
 
-- **Next.js 14 App Router** (`trailingSlash: true`, `images.unoptimized`). Sidene forhåndsgenereres statisk. Kontaktskjemaet går via Route Handler `app/api/kontakt`, så prosjektet er ikke lenger ren statisk eksport (`output: 'export'` er fjernet).
+- **Next.js 16 App Router** (`trailingSlash: true`, `images.unoptimized`). Sidene forhåndsgenereres statisk. Kontaktskjemaet går via Route Handler `app/api/kontakt`, så prosjektet er ikke lenger ren statisk eksport (`output: 'export'` er fjernet).
 - **Tailwind CSS** (se `tailwind.config.ts` for tokens), **framer-motion** for mikroanimasjoner, **lucide-react** for ikoner.
 - Deploy: push til `main` → Vercel bygger og publiserer automatisk til www.flyd.no. **Ikke push uten eksplisitt beskjed.**
 - Dev-server: `npm run dev` (port 3000). Hvis 3000 er opptatt av et annet prosjekt: `npx next dev -p 3001`.

@@ -7,7 +7,7 @@ export default function Container({
 }: {
   children: React.ReactNode;
   className?: string;
-  as?: keyof JSX.IntrinsicElements;
+  as?: keyof React.JSX.IntrinsicElements;
 }) {
   return (
     <Tag className={clsx('mx-auto w-full max-w-shell px-6 md:px-10', className)}>

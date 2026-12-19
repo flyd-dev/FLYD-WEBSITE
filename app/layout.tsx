@@ -194,7 +194,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="nb" className={`${poppins.variable} ${dmSans.variable}`}>
+    <html lang="nb" data-scroll-behavior="smooth" className={`${poppins.variable} ${dmSans.variable}`}>
       <body>
         <a
           href="#main"

@@ -56,7 +56,7 @@ function json(body: { ok: true } | { ok: false; error: string }, status = 200) {
 function clientKey(request: NextRequest): string {
   const forwarded = request.headers.get('x-forwarded-for');
   const first = forwarded?.split(',')[0]?.trim();
-  const ip = first || request.ip || request.headers.get('x-real-ip')?.trim() || 'ukjent';
+  const ip = first || request.headers.get('x-real-ip')?.trim() || 'ukjent';
   return ip.slice(0, 80);
 }
 

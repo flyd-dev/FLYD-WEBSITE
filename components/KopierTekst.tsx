@@ -10,7 +10,7 @@ import { Check, Copy } from 'lucide-react';
  */
 export default function KopierTekst({ tekst, etikett }: { tekst: string; etikett: string }) {
   const [kopiert, setKopiert] = useState(false);
-  const tidsur = useRef<number>();
+  const tidsur = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(tidsur.current), []);
 

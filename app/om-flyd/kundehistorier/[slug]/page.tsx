@@ -20,7 +20,7 @@ import {
   kundehistorierPath,
 } from '@/data/kundehistorier';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 // Bare historiene som vises nå (utkast finnes ikke i produksjonsbygget).
 export const dynamicParams = false;
@@ -28,8 +28,9 @@ export function generateStaticParams() {
   return kundehistorier.map((h) => ({ slug: h.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const h = getKundehistorie(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const h = getKundehistorie(slug);
   if (!h) return {};
   const base = pageMetadata({ title: h.tittel, description: h.ingress, path: kundehistoriePath(h) });
   return {
@@ -51,8 +52,9 @@ const lenke =
 const topplinjer = ['bg-flyd-teal', 'bg-flyd-korall', 'bg-flyd-mint'];
 
 /** Én kundehistorie. Teksten står i data/kundehistorier.ts. */
-export default function KundehistoriePage({ params }: Props) {
-  const h = getKundehistorie(params.slug);
+export default async function KundehistoriePage({ params }: Props) {
+  const { slug } = await params;
+  const h = getKundehistorie(slug);
   if (!h) notFound();
 
   const path = kundehistoriePath(h);

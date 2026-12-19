@@ -65,12 +65,13 @@ export function generateStaticParams() {
   return jobs.map((job) => ({ slug: job.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const job = getJobBySlug(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const job = getJobBySlug(slug);
   if (!job) return { title: 'Stilling ikke funnet' };
   return pageMetadata({
     title: `${job.title} – ${job.location}`,
@@ -79,12 +80,13 @@ export function generateMetadata({
   });
 }
 
-export default function JobDetailPage({
+export default async function JobDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const job = getJobBySlug(params.slug);
+  const { slug } = await params;
+  const job = getJobBySlug(slug);
   if (!job) notFound();
 
   const mailtoSubject = encodeURIComponent(

@@ -9,12 +9,13 @@ export function generateStaticParams() {
   return offices.map((o) => ({ slug: o.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const office = getOfficeBySlug(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const office = getOfficeBySlug(slug);
   if (!office) return { title: "Kontor ikke funnet" };
   const side = getKontorside(office.slug);
   if (side) {
@@ -44,8 +45,9 @@ export function generateMetadata({
 }
 
 // Alle kontorene bruker samme mal (components/maler/KontorMal.tsx).
-export default function KontorPage({ params }: { params: { slug: string } }) {
-  const office = getOfficeBySlug(params.slug);
+export default async function KontorPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const office = getOfficeBySlug(slug);
   if (!office) notFound();
   return <KontorMal office={office} />;
 }
