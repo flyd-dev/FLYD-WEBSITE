@@ -13,10 +13,11 @@ export function generateStaticParams() {
   return malTjenester.map((s) => ({ tjeneste: s.slug }));
 }
 
-type Props = { params: { tjeneste: string } };
+type Props = { params: Promise<{ tjeneste: string }> };
 
-export function generateMetadata({ params }: Props): Metadata {
-  const s = getServiceBySlug(params.tjeneste);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { tjeneste } = await params;
+  const s = getServiceBySlug(tjeneste);
   if (!s) return { title: 'Fant ikke siden' };
   return {
     ...pageMetadata({
@@ -28,8 +29,9 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function TjenesteSide({ params }: Props) {
-  const s = getServiceBySlug(params.tjeneste);
+export default async function TjenesteSide({ params }: Props) {
+  const { tjeneste } = await params;
+  const s = getServiceBySlug(tjeneste);
   if (!s) notFound();
   return <TjenesteMal service={s} />;
 }

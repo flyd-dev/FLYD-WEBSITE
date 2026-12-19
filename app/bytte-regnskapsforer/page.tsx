@@ -139,7 +139,7 @@ export default function BytteRegnskapsforerPage() {
               >
                 {/* Dekorativt ikon (Fia), godkjent av Marius 14.10.2026 */}
                 {/* eslint-disable-next-line @next/next/no-img-element -- SVG, next/image gir ingenting her */}
-                <img src={s.ikon} alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14" />
+                <img src={s.ikon} alt="" loading="lazy" aria-hidden="true" width={56} height={56} className="h-14 w-14" />
                 {/* Skifer, ikke Flyd-teal: teal på Sand er for svak kontrast for liten tekst */}
                 <p className="mt-5 text-[14px] font-medium text-flyd-skifer">Steg {i + 1}</p>
                 <h3 className="mt-1 font-display text-[20px] font-semibold leading-[1.3]">{s.tittel}</h3>

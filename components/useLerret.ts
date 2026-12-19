@@ -15,7 +15,7 @@ type Motor = {
  * stillbilde ved prefers-reduced-motion. `tegn` får tid i sekunder.
  */
 export function useLerret(
-  ref: RefObject<HTMLCanvasElement>,
+  ref: RefObject<HTMLCanvasElement | null>,
   oppsett: (lerret: HTMLCanvasElement) => Motor | null,
   { maksDpr = 1.5, fps = 60 }: { maksDpr?: number; fps?: number } = {},
 ) {

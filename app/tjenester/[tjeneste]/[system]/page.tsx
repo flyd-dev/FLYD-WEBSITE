@@ -26,12 +26,13 @@ export function generateStaticParams() {
   return params.length ? params : [{ tjeneste: 'erp', system: PLASSHOLDER }];
 }
 
-type Props = { params: { tjeneste: string; system: string } };
+type Props = { params: Promise<{ tjeneste: string; system: string }> };
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { tjeneste, system } = await params;
   const noindex = { robots: { index: false, follow: false } };
-  if (params.tjeneste !== 'erp') return { title: 'Fant ikke siden', ...noindex };
-  if (params.system === 'sammenligning' && comparisonVisible) {
+  if (tjeneste !== 'erp') return { title: 'Fant ikke siden', ...noindex };
+  if (system === 'sammenligning' && comparisonVisible) {
     return {
       ...pageMetadata({
         title: 'Sammenligning av ERP-systemer',
@@ -42,7 +43,7 @@ export function generateMetadata({ params }: Props): Metadata {
       ...(erpComparisonStatus === 'utkast' ? noindex : {}),
     };
   }
-  const e = getErpBySlug(params.system);
+  const e = getErpBySlug(system);
   if (!e) return { title: 'Fant ikke siden', ...noindex };
   return {
     ...pageMetadata({
@@ -54,10 +55,11 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function ErpSide({ params }: Props) {
-  if (params.tjeneste !== 'erp') notFound();
-  if (params.system === 'sammenligning' && comparisonVisible) return <SammenligningMal />;
-  const e = getErpBySlug(params.system);
+export default async function ErpSide({ params }: Props) {
+  const { tjeneste, system } = await params;
+  if (tjeneste !== 'erp') notFound();
+  if (system === 'sammenligning' && comparisonVisible) return <SammenligningMal />;
+  const e = getErpBySlug(system);
   if (!e) notFound();
   return <ErpMal system={e} />;
 }

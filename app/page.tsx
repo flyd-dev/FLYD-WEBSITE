@@ -16,6 +16,7 @@ import { type FlydIconName } from '@/components/FlydIcon';
 import SystemBane from '@/components/SystemBane';
 import UtvidendeHero from '@/components/UtvidendeHero';
 import ForhandslastBilde from '@/components/ForhandslastBilde';
+import HelteBilde from '@/components/HelteBilde';
 import { kombinerbareTjenester, uavhengigeTjenester, serviceUrl } from '@/data/services';
 import { sisteRad } from '@/lib/tjenesterutenett';
 import { stats } from '@/data/stats';
@@ -53,14 +54,11 @@ export default function HomePage() {
           {/* Originalfotoet i to størrelser: mobil henter 1200 px, store
               skjermer 2400 px. next/image lager ikke srcset med statisk
               eksport (unoptimized), derfor vanlig <img> + preload over. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <HelteBilde
             src={HERO.src}
             srcSet={HERO.srcSet}
             sizes="100vw"
             alt="Flyd-teamet i en uformell prat på kontoret"
-            fetchPriority="high"
-            decoding="async"
             className="hero-drift absolute inset-0 h-full w-full object-cover object-[70%_15%]"
           />
           <div className="overlay-skog-bunn absolute inset-0 lg:hidden" aria-hidden="true" />

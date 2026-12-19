@@ -1,6 +1,6 @@
 # flyd.no
 
-Nettsted for Flyd AS. Next.js 14 (App Router) på Vercel. Se `CLAUDE.md` for stack, merkevare og innhold.
+Nettsted for Flyd AS. Next.js 16 (App Router) på Vercel. Se `CLAUDE.md` for stack, merkevare og innhold.
 
 Sidene forhåndsgenereres statisk. Kontaktskjemaet er det eneste som kjører på serveren: nettleseren poster til `/api/kontakt`, og `app/api/kontakt/route.ts` videresender.
 
