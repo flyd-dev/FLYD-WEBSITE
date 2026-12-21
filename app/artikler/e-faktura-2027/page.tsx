@@ -8,8 +8,12 @@ import Eyebrow from '@/components/Eyebrow';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
 import NumberedList from '@/components/NumberedList';
+import Tabell from '@/components/Tabell';
+import EFakturaFigur from '@/components/EFakturaFigur';
 import { ButtonLink, TextLink } from '@/components/Button';
+import { fastBindestrek } from '@/lib/fast-bindestrek';
 import { pageMetadata, siteUrl } from '@/lib/seo';
+import { formatDato } from '@/data/artikler';
 import { eFaktura2027 as a, eFakturaFaq, kilder } from '@/data/e-faktura-2027';
 import toppbilde from '@/public/header/topp-e-faktura-2027.webp';
 
@@ -65,6 +69,8 @@ const lenke =
   'font-medium text-flyd-petrol underline decoration-flyd-teal decoration-2 underline-offset-4 transition-colors duration-200 hover:text-flyd-skog hover:decoration-flyd-skog';
 const brod = 'text-[17px] leading-[1.7] text-flyd-skifer';
 const h2 = 'font-display text-display-md font-semibold';
+// Samme ord som «e-faktura», men uten linjebrudd etter bindestreken. Brukes i overskrifter og ingress.
+const eFaktura = fastBindestrek('e-faktura');
 const h3 = 'mt-10 font-display text-[22px] font-semibold leading-[1.3] text-flyd-skog';
 
 function Ekstern({ href, children }: { href: string; children: React.ReactNode }) {
@@ -169,15 +175,15 @@ export default function EFaktura2027Page() {
                 <Eyebrow tone="petrol" className="mt-5">
                   Artikkel · E-faktura og EHF
                 </Eyebrow>
-                <h1 className="mt-5 font-display text-display-xl font-semibold text-flyd-sand">{a.h1}</h1>
+                <h1 className="mt-5 font-display text-display-xl font-semibold text-flyd-sand">{fastBindestrek(a.h1)}</h1>
                 <p className="mt-8 max-w-2xl font-display text-ingress font-medium text-flyd-dempet">
                   Fra 1. januar 2027 skal bokføringspliktige sende elektronisk faktura (EHF/Peppol) når de selger til
-                  andre bokføringspliktige. I praksis gjelder det kunder som kan motta e-faktura (registrert i ELMA).
-                  Plikten til å <em>motta</em> e-faktura og kravet om elektronisk regnskapssystem kommer først 1. januar
+                  andre bokføringspliktige. I praksis gjelder det kunder som kan motta {eFaktura} (registrert i ELMA).
+                  Plikten til å <em>motta</em> {eFaktura} og kravet om elektronisk regnskapssystem kommer først 1. januar
                   2030.
                 </p>
                 <p className="mt-6 text-[15px] text-flyd-dempet">
-                  Sist oppdatert <time dateTime={a.modified}>14. oktober 2026</time>.
+                  Sist oppdatert <time dateTime={a.modified}>{formatDato(a.modified)}</time>.
                 </p>
                 <div className="mt-10 flex flex-wrap items-center gap-4">
                   <ButtonLink href={kontakt} variant="primary-dark" withArrow>
@@ -215,7 +221,7 @@ export default function EFaktura2027Page() {
               2026, og <Ekstern href={kilder.ikraft}>ikrafttredelsen ble besluttet 19. juni 2026</Ekstern>.
             </p>
 
-            <h3 className={h3}>Hva regnes som e-faktura?</h3>
+            <h3 className={h3}>Hva regnes som {eFaktura}?</h3>
             <p className={`mt-4 ${brod}`}>
               En e-faktura er en faktura i et strukturert format som er egnet for automatisert behandling
               (bokføringsloven § 3 nr. 3). Fakturaen går rett inn i mottakerens system. En PDF sendt på e-post er{' '}
@@ -245,15 +251,7 @@ export default function EFaktura2027Page() {
 
           {/* FIGUR */}
           <figure className="mt-14">
-            {/* eslint-disable-next-line @next/next/no-img-element -- images.unoptimized, next/image gir ingenting her */}
-            <img
-              src={a.figur.src}
-              width={a.figur.width}
-              height={a.figur.height}
-              alt={a.figur.alt}
-              loading="lazy"
-              className="h-auto w-full max-w-4xl rounded-bilde"
-            />
+            <EFakturaFigur />
             <figcaption className="mt-4 max-w-3xl text-[15px] leading-relaxed text-flyd-skifer">
               ELMA er bare et oppslagsregister. Selve fakturaen sendes via Peppol-nettverket.
             </figcaption>
@@ -268,34 +266,18 @@ export default function EFaktura2027Page() {
             <Eyebrow>Tidslinje</Eyebrow>
             <h2 className={`mt-5 ${h2}`}>Tidslinje: 2027, 2028 og 2030</h2>
           </div>
-          <div className="mt-10 max-w-4xl overflow-x-auto" tabIndex={0} role="region" aria-label="Tidslinje: 2027, 2028 og 2030">
-            <table className="w-full min-w-[640px] border-collapse text-left text-[16px] leading-relaxed text-flyd-skog">
-              <thead>
-                <tr className="border-b-2 border-flyd-linje-mint font-display text-[15px] font-semibold">
-                  <th scope="col" className="py-3 pr-6">
-                    Dato
-                  </th>
-                  <th scope="col" className="py-3 pr-6">
-                    Hva skjer
-                  </th>
-                  <th scope="col" className="py-3">
-                    Kilde
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {tidslinje.map((t) => (
-                  <tr key={t.dato} className="border-b border-flyd-linje-mint align-top">
-                    <th scope="row" className="whitespace-nowrap py-4 pr-6 font-display font-semibold">
-                      {t.dato}
-                    </th>
-                    <td className="py-4 pr-6 text-flyd-skifer">{t.hva}</td>
-                    <td className="py-4 text-[15px]">{t.kilde}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Tabell
+            navn="Tidslinje: 2027, 2028 og 2030"
+            className="mt-10"
+            bunn="lysmint"
+            fastForste
+            forsteKolonne={{ navn: 'Dato' }}
+            kolonner={[
+              { navn: 'Hva skjer', etikett: 'ingen' },
+              { navn: 'Kilde', etikett: 'foran', liten: true },
+            ]}
+            rader={tidslinje.map((t) => ({ id: t.dato, tittel: t.dato, celler: [t.hva, t.kilde] }))}
+          />
           <p className={`mt-8 max-w-3xl ${brod}`}>
             Overgangsregelen om mottaksplikt fra 2030 er{' '}
             <Ekstern href={kilder.overgangNyhet}>fastsatt av Finansdepartementet 25. september 2026</Ekstern>.
@@ -397,12 +379,12 @@ export default function EFaktura2027Page() {
       <Section tone="sand" id="sporsmal">
         <Container>
           <Eyebrow>Spørsmål og svar</Eyebrow>
-          <h2 className={`mt-5 max-w-3xl ${h2}`}>Ofte stilte spørsmål om e-faktura</h2>
+          <h2 className={`mt-5 max-w-3xl ${h2}`}>Ofte stilte spørsmål om {eFaktura}</h2>
           <div className="mt-8 max-w-4xl space-y-3">
             {eFakturaFaq.map((f) => (
               <details key={f.q} className="faq group rounded-kort bg-flyd-lysmint px-6 md:px-7">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-flis py-5 font-display text-[18px] font-semibold text-flyd-skog transition-colors duration-200 hover:text-flyd-petrol">
-                  <span className="min-w-0 break-words max-sm:hyphens-auto">{f.q}</span>
+                  <span className="min-w-0 break-words max-sm:hyphens-auto">{fastBindestrek(f.q)}</span>
                   <Plus className="faq-pil h-5 w-5 flex-shrink-0 text-flyd-teal" strokeWidth={2} aria-hidden="true" />
                 </summary>
                 <p className="faq-svar pb-6 text-[16px] leading-relaxed text-flyd-skifer">

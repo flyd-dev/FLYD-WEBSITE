@@ -10,15 +10,16 @@
  * 25.11.2026: 17. november 2026 er passert, så teksten om den datoen står i
  * fortid. Altinn har flyttet hjelpesidene til /hjelp/tilgang-og-fullmakt/, og
  * fire lenker er oppdatert dit (sjekket mot Altinn og Skatteetaten samme dag).
+ * 21.12.2026: teksten er skrevet slik at den stemmer både før og etter nyttår.
  */
 export const altinnTilgang = {
   path: '/artikler/altinn-tilgang-regnskapsforer/',
   title: 'Gi regnskapsfører tilgang i Altinn – tilgangspakker · Flyd',
   description:
-    'Altinn-rollene er byttet ut med tilgangspakker. Se hvilke regnskapsføreren trenger, hvordan du gir tilgang, og hva som endres før 2027.',
+    'Altinn-rollene er byttet ut med tilgangspakker. Se hvilke regnskapsføreren trenger, hvordan du gir tilgang, og hva som gjelder fra 2027.',
   h1: 'Slik gir du regnskapsføreren riktig tilgang i Altinn',
   published: '2026-10-15',
-  modified: '2026-11-25',
+  modified: '2026-12-21',
   hero: {
     // Utsnitt (16:9) av office-4.webp, som også brukes i prosesskortene på forsiden.
     src: '/header/topp-altinn-tilgang.webp',
@@ -66,7 +67,7 @@ export const altinnFaq: { q: string; a: string }[] = [
   },
   {
     q: 'Hva skjer med Altinn-rollene i 2027?',
-    a: 'Altinn-rollene fases ut og slutter å gjelde senest 31. desember 2026. For skattemeldingen skriver Skatteetaten at du fra og med 2027 må ha riktig tilgangspakke. Ifølge Altinn har skattemeldingen, a-meldingen og skattekort ikke vært tilgjengelige via de gamle rollene siden 17. november 2026.',
+    a: 'Fra 1. januar 2027 gir ikke de gamle Altinn-rollene tilgang lenger. De fases ut senest 31. desember 2026. For skattemeldingen skriver Skatteetaten at du fra og med 2027 må ha riktig tilgangspakke. Ifølge Altinn har skattemeldingen, a-meldingen og skattekort ikke vært tilgjengelige via de gamle rollene siden 17. november 2026.',
   },
   {
     q: 'Gjelder dette også enkeltpersonforetak?',

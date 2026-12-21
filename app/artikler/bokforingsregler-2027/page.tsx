@@ -8,7 +8,9 @@ import Eyebrow from '@/components/Eyebrow';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
 import { ButtonLink, TextLink } from '@/components/Button';
+import { fastBindestrek } from '@/lib/fast-bindestrek';
 import { pageMetadata, siteUrl } from '@/lib/seo';
+import { formatDato } from '@/data/artikler';
 import {
   bokforingsregler2027 as a,
   bokforingsregler2027Faq,
@@ -81,7 +83,7 @@ function Ekstern({ href, children }: { href: string; children: React.ReactNode }
   );
 }
 
-/** Fast merking av hver regel: «Gjelder i 2026» (Skog) eller «Fra 1.1.2027» (Mint). */
+/** Fast merking av hver regel: «Gjelder for 2026» (Skog) eller «Fra 1.1.2027» (Mint). */
 function Etikett({ g }: { g: Gjelder }) {
   const farge = g === '2026' ? 'bg-flyd-skog text-flyd-sand' : 'bg-flyd-mint text-flyd-skog';
   return (
@@ -138,10 +140,10 @@ export default function Bokforingsregler2027Page() {
                   Fra 1. januar 2027 slipper bokføringspliktige med omsetning på høyst 50 000 kroner i året en rekke
                   bokføringskrav. Du må fortsatt dokumentere salg og kjøp og ta vare på dokumentasjonen. Unntaket gjelder
                   ikke hvis du er mva-registrert eller regnskapspliktig, og det faller bort straks omsetningen passerer
-                  50 000 kroner. Ut 2026 gjelder dagens regler fullt ut.
+                  50 000 kroner. For 2026 gjelder de vanlige reglene fullt ut.
                 </p>
                 <p className="mt-6 text-[15px] text-flyd-dempet">
-                  Sist oppdatert <time dateTime={a.modified}>15. oktober 2026</time>.
+                  Sist oppdatert <time dateTime={a.modified}>{formatDato(a.modified)}</time>.
                 </p>
                 <div className="mt-10 flex flex-wrap items-center gap-4">
                   <ButtonLink href={kontakt} variant="primary-dark" withArrow>
@@ -173,7 +175,7 @@ export default function Bokforingsregler2027Page() {
             <Eyebrow>Kort fortalt</Eyebrow>
             <h2 className={`mt-5 ${h2}`}>Dette gjelder når</h2>
             <p className={`mt-6 ${brod}`}>
-              Hver regel i artikkelen er merket med <Etikett g="2026" /> eller <Etikett g="2027" />.
+              Reglene i artikkelen er merket med <Etikett g="2026" /> eller <Etikett g="2027" />.
             </p>
             <Regler
               items={[
@@ -208,10 +210,10 @@ export default function Bokforingsregler2027Page() {
         <Container>
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-4">
-              <Eyebrow>I år</Eyebrow>
+              <Eyebrow>Regnskapsåret 2026</Eyebrow>
               <Etikett g="2026" />
             </div>
-            <h2 className={`mt-5 ${h2}`}>Hva gjelder i 2026?</h2>
+            <h2 className={`mt-5 ${h2}`}>Hva gjelder for 2026?</h2>
             <Regler
               linje="mint"
               items={[
@@ -256,8 +258,7 @@ export default function Bokforingsregler2027Page() {
                 Når du fyller ut skattemeldingen for ENK, får du spørsmål om driftsinntektene var over 50 000 kroner.
                 Svarer du nei, får du en forenklet næringsspesifikasjon (
                 <Ekstern href={kilder.skattemeldingEnk}>Skatteetaten</Ekstern>). Det er en ordning i skattemeldingen, ikke
-                et unntak fra bokføringsreglene. Lettelsen i bokføringen er en egen regel som først gjelder fra 1. januar
-                2027.
+                et unntak fra bokføringsreglene. Lettelsen i bokføringen er en egen regel som gjelder fra 1. januar 2027.
               </p>
             </div>
           </div>
@@ -275,7 +276,7 @@ export default function Bokforingsregler2027Page() {
             <h2 className={`mt-5 ${h2}`}>Hva endres 1.1.2027?</h2>
             <p className={`mt-6 ${brod}`}>
               Skattedirektoratet fastsatte 29. september 2026 en ny § 1-2 i bokføringsforskriften om bokføringspliktige med
-              lav omsetning (<Ekstern href={kilder.forskrift}>Lovdata</Ekstern>). Den trer i kraft 1. januar 2027.
+              lav omsetning (<Ekstern href={kilder.forskrift}>Lovdata</Ekstern>). Den gjelder fra 1. januar 2027.
             </p>
 
             <h3 className={h3}>Hvem får lettelsen</h3>
@@ -355,26 +356,14 @@ export default function Bokforingsregler2027Page() {
             />
             <p className={`mt-5 ${brod}`}>
               Følg med på omsetningen gjennom året. Grensen for mva-registrering er også 50 000 kroner, men den er en egen
-              regel og måles over en periode på tolv måneder:
+              regel og måles over en periode på tolv måneder. Du skal registrere virksomheten i Mva-registeret når du har
+              solgt mva-pliktige varer og tjenester for mer enn 50 000 kroner (uten mva) i løpet av en slik periode (
+              <Ekstern href={kilder.mvaRegistrering}>Skatteetaten</Ekstern>). Se også{' '}
+              <Link href="/artikler/mva-frister/" className={lenke}>
+                mva-fristene
+              </Link>
+              .
             </p>
-            <Regler
-              items={[
-                {
-                  g: '2026',
-                  tekst: (
-                    <>
-                      Du skal registrere virksomheten i Mva-registeret når du har solgt mva-pliktige varer og
-                      tjenester for mer enn 50 000 kroner (uten mva) i løpet av en periode på tolv måneder (
-                      <Ekstern href={kilder.mvaRegistrering}>Skatteetaten</Ekstern>). Se også{' '}
-                      <Link href="/artikler/mva-frister/" className={lenke}>
-                        mva-fristene
-                      </Link>
-                      .
-                    </>
-                  ),
-                },
-              ]}
-            />
           </div>
         </Container>
       </Section>
@@ -384,7 +373,7 @@ export default function Bokforingsregler2027Page() {
         <Container>
           <div className="max-w-3xl">
             <Eyebrow>E-faktura</Eyebrow>
-            <h2 className={`mt-5 ${h2}`}>Og e-faktura?</h2>
+            <h2 className={`mt-5 ${h2}`}>{fastBindestrek('Og e-faktura?')}</h2>
             <Regler
               linje="mint"
               items={[

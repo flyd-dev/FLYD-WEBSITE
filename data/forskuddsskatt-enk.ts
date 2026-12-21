@@ -1,18 +1,21 @@
 /**
  * Artikkelen «Forskuddsskatt for ENK» (/artikler/forskuddsskatt-enk/).
  * Kilde: brief 15.10.2026 (ideas-board id 19). Fakta er sjekket mot
- * Skatteetaten 15.10.2026, se `kilder`. Ingen priser. Rentesatsen for
- * inntektsåret 2026 var ikke publisert da artikkelen ble skrevet; oppdater når
- * satssiden har den. Spørsmålene brukes både på siden og i FAQPage-JSON-LD.
+ * Skatteetaten 15.10.2026 og 21.12.2026, se `kilder`. Ingen priser. Vinklet om
+ * 21.12.2026, da fristen 15. desember var passert: tilleggsforskudd for 2026
+ * (31. mai 2027) først, så skattekortet for 2027. Etter 31. mai 2027 må
+ * vinkelen og årstallene ses over igjen. Rentesatsen for inntektsåret 2026 var
+ * ikke publisert 21.12.2026; oppdater når satssiden har den. Spørsmålene brukes
+ * både på siden og i FAQPage-JSON-LD.
  */
 export const forskuddsskattEnk = {
   path: '/artikler/forskuddsskatt-enk/',
-  title: 'Forskuddsskatt for ENK: endre før 15. desember · Flyd',
+  title: 'Forskuddsskatt for ENK: tilleggsforskudd innen 31. mai · Flyd',
   description:
-    'Har ENK-et tjent mer enn ventet? Endre skattekortet innen 15. desember, eller betal tilleggsforskudd innen 31. mai og unngå rentetillegg på restskatten.',
-  h1: 'Forskuddsskatt for ENK: slik justerer du før 15. desember',
+    'Betalte ENK-et for lite forskuddsskatt i 2026? Betal tilleggsforskudd innen 31. mai 2027 og unngå rentetillegg. Se også hvordan du endrer skattekortet for 2027.',
+  h1: 'Forskuddsskatt for ENK: slik unngår du rentetillegg',
   published: '2026-10-15',
-  modified: '2026-10-15',
+  modified: '2026-12-21',
   hero: {
     // Utsnitt (16:9) av hero-1200.webp, som også brukes øverst på forsiden.
     src: '/header/topp-forskuddsskatt-enk.webp',
@@ -32,6 +35,10 @@ export const kilder = {
 
 export const forskuddsskattFaq: { q: string; a: string }[] = [
   {
+    q: 'Når må tilleggsforskudd være betalt?',
+    a: 'Innen 31. mai året etter inntektsåret. Faller 31. mai på en helg eller helligdag, flyttes fristen til første virkedag etter. For inntektsåret 2026 er fristen mandag 31. mai 2027.',
+  },
+  {
     q: 'Når er fristen for å endre forskuddsskatten?',
     a: 'Du kan endre skattekortet selv så mange ganger du vil innen 15. desember i inntektsåret. Etter 15. desember må du kontakte Skatteetaten via skjema. Er det for sent å endre, kan du i stedet betale tilleggsforskudd innen 31. mai året etter.',
   },
@@ -40,12 +47,8 @@ export const forskuddsskattFaq: { q: string; a: string }[] = [
     a: 'Forskuddsskatt er skatten du betaler i fire terminer i løpet av inntektsåret, ut fra overskuddet i skattekortet. Tilleggsforskudd er en ekstra innbetaling du gjør etter at året er omme, når du ser at forskuddsskatten ble for lav. Betalt innen fristen slipper du rentetillegg på det beløpet.',
   },
   {
-    q: 'Når må tilleggsforskudd være betalt?',
-    a: 'Innen 31. mai året etter inntektsåret. Faller 31. mai på en helg eller helligdag, flyttes fristen til første virkedag etter. For inntektsåret 2026 er fristen mandag 31. mai 2027.',
-  },
-  {
     q: 'Hvor mye rente betaler jeg på restskatt?',
-    a: 'Satsen fastsettes for hvert inntektsår. For inntektsåret 2025 er rentetillegget 3,12 prosent, beregnet fra 1. juli i inntektsåret til forfall for første termin av restskatten. Satsen for 2026 var ikke publisert på Skatteetatens satsside da denne artikkelen ble skrevet.',
+    a: 'Satsen fastsettes for hvert inntektsår. For inntektsåret 2025 er rentetillegget 3,12 prosent, beregnet fra 1. juli i inntektsåret til forfall for første termin av restskatten. Satsen for 2026 var ikke publisert på Skatteetatens satsside 21. desember 2026.',
   },
   {
     q: 'Hva skjer om jeg betaler for mye forskuddsskatt?',

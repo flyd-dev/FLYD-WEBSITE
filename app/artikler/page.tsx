@@ -12,6 +12,7 @@ import ClosingCta from '@/components/ClosingCta';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import GlassBrett from '@/components/GlassBrett';
 import { artikler, formatDato } from '@/data/artikler';
+import { fastBindestrek } from '@/lib/fast-bindestrek';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Artikler om regnskap, regelverk og systemer',
@@ -37,7 +38,7 @@ if (fs.existsSync(mappe)) {
   }
 }
 
-/** Oversikt over artiklene (/artikler/), nyeste først. Innholdet kommer fra data/artikler.ts. */
+/** Oversikt over artiklene (/artikler/): den festede først, så de nyeste. Innholdet kommer fra data/artikler.ts. */
 export default function ArtiklerPage() {
   return (
     <>
@@ -60,7 +61,7 @@ export default function ArtiklerPage() {
         <Container>
           <ul className="stagger grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
             {artikler.map((a, i) => {
-              // Den nyeste artikkelen fremhevet i full bredde.
+              // Den første artikkelen (den festede, ellers den nyeste) fremhevet i full bredde.
               const fremhevet = i === 0;
               return (
               <li
@@ -102,9 +103,9 @@ export default function ArtiklerPage() {
                         fremhevet ? 'lg:text-[clamp(1.75rem,2.6vw,2.375rem)] lg:leading-[1.15]' : ''
                       }`}
                     >
-                      {a.title}
+                      {fastBindestrek(a.title)}
                     </h2>
-                    <p className="mt-3 text-[16px] leading-[1.6] text-flyd-skifer">{a.ingress}</p>
+                    <p className="mt-3 text-[16px] leading-[1.6] text-flyd-skifer">{fastBindestrek(a.ingress)}</p>
                     <div
                       className={`mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-6 text-[15px] ${
                         fremhevet ? 'lg:mt-8' : ''

@@ -7,15 +7,17 @@
  * «Krav» for utbytte i sammenligningstabellen nevner vedtaket på
  * generalforsamlingen etter fagretting fra Thomas Haaland (24.11.2026), og
  * påminnelsen om protokoll og fri egenkapital kom i tillegg (26.11.2026).
+ * 21.12.2026: «før nyttår» er tatt ut av titler og tekst, så artikkelen gjelder
+ * hele året. Reglene er de samme.
  */
 export const lonnEllerUtbytte = {
   path: '/artikler/lonn-eller-utbytte/',
-  title: 'Lønn eller utbytte fra eget AS – før nyttår · Flyd',
+  title: 'Lønn eller utbytte fra eget AS – dette er forskjellen · Flyd',
   description:
-    'Skal du ta ut penger fra eget AS før nyttår? Se forskjellen på lønn, utbytte og aksjonærlån – og hva du må ha på plass før du betaler ut.',
-  h1: 'Lønn eller utbytte: slik tar du penger ut av eget AS før nyttår',
+    'Skal du ta ut penger fra eget AS? Se forskjellen på lønn, utbytte og aksjonærlån – og hva du må ha på plass før du betaler ut.',
+  h1: 'Lønn eller utbytte: slik tar du penger ut av eget AS',
   published: '2026-10-15',
-  modified: '2026-11-26',
+  modified: '2026-12-21',
   hero: {
     // Utsnitt (16:9) av kontor/egersund-motebord.webp, som også brukes på kontorsiden for Egersund.
     src: '/header/topp-lonn-eller-utbytte.webp',
@@ -58,7 +60,7 @@ export const lonnEllerUtbytteFaq: { q: string; a: string }[] = [
     a: 'Det finnes ingen fasit. Lønn er pensjonsgivende inntekt og teller med når sykepengene beregnes, men selskapet betaler arbeidsgiveravgift. Utbytte gir ingen slike rettigheter og krever fri egenkapital og vedtak på generalforsamlingen. Hva som passer, avhenger av situasjonen din, så gå gjennom det med regnskapsføreren.',
   },
   {
-    q: 'Kan jeg ta ut utbytte før nyttår?',
+    q: 'Kan jeg ta ut utbytte før årsregnskapet er godkjent?',
     a: 'Bare som ekstraordinært utbytte. Det krever en mellombalanse med balansedag høyst seks måneder før vedtaket, revidert hvis selskapet har revisor. Mellombalansen sendes til Regnskapsregisteret, og utbyttet kan først betales ut når den er registrert og kunngjort (aksjeloven § 8-2 a). Ordinært utbytte for 2026 vedtas på generalforsamlingen i 2027.',
   },
   {

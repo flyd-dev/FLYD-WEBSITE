@@ -5,15 +5,17 @@
  * tjenestejubileum) eller eksempler som ikke står i den. Kildene er sjekket
  * 24.11.2026, se `kilder`. Spørsmålene bygger bare på teksten og brukes både
  * på siden og i FAQPage-JSON-LD. Oppdater `modified` når teksten endres.
+ * 21.12.2026: bare «før nyttår» og «i år» er tatt ut, så artikkelen gjelder hele
+ * året. Reglene i teksten er ikke endret.
  */
 export const skattefrieGaverStyret = {
   path: '/artikler/skattefrie-gaver-styret/',
-  title: 'Skattefrie gaver til styret – før nyttår · Flyd',
+  title: 'Skattefrie gaver til styret – regler og beløpsgrense · Flyd',
   description:
-    'Vil dere gi styremedlemmer og varamedlemmer en gave før nyttår? Se reglene for skattefrie gaver i aksjeselskap: grensen på 5 000 kroner, vilkårene, og hva som gjelder for selskapet.',
-  h1: 'Skattefrie gaver til styret – dette bør du vite før nyttår',
+    'Vil dere gi styremedlemmer og varamedlemmer en gave? Se reglene for skattefrie gaver i aksjeselskap: grensen på 5 000 kroner, vilkårene, og hva som gjelder for selskapet.',
+  h1: 'Skattefrie gaver til styret – dette bør du vite',
   published: '2026-11-24',
-  modified: '2026-11-24',
+  modified: '2026-12-21',
   hero: {
     // Utsnitt (16:9) av kontor/moi-motebord.webp, som også brukes på kontorsiden for Sirdal.
     src: '/header/topp-skattefrie-gaver-styret.webp',

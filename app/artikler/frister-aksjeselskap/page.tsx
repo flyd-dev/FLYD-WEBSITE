@@ -8,8 +8,10 @@ import Eyebrow from '@/components/Eyebrow';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
 import NumberedList from '@/components/NumberedList';
+import Tabell from '@/components/Tabell';
 import { ButtonLink, TextLink } from '@/components/Button';
 import { pageMetadata, siteUrl } from '@/lib/seo';
+import { formatDato } from '@/data/artikler';
 import { fristerAs as a, fristerFaq, kilder } from '@/data/frister-aksjeselskap';
 import toppbilde from '@/public/header/topp-frister-aksjeselskap.webp';
 
@@ -168,7 +170,7 @@ export default function FristerAksjeselskapPage() {
                   kalenderåret.
                 </p>
                 <p className="mt-6 text-[15px] text-flyd-dempet">
-                  Sist oppdatert <time dateTime={a.modified}>15. oktober 2026</time>.
+                  Sist oppdatert <time dateTime={a.modified}>{formatDato(a.modified)}</time>.
                 </p>
                 <div className="mt-10 flex flex-wrap items-center gap-4">
                   <ButtonLink href={kontakt} variant="primary-dark" withArrow>
@@ -221,38 +223,18 @@ export default function FristerAksjeselskapPage() {
               Fristene gjelder for et regnskapsår som følger kalenderåret, med levering året etter.
             </p>
           </div>
-          <div className="mt-10 max-w-4xl overflow-x-auto" tabIndex={0} role="region" aria-label="Årskalender for aksjeselskap">
-            <table className="w-full min-w-[640px] border-collapse text-left text-[16px] leading-relaxed text-flyd-skog">
-              <thead>
-                <tr className="border-b-2 border-flyd-linje-mint font-display text-[15px] font-semibold">
-                  <th scope="col" className="py-3 pr-6">
-                    Frist
-                  </th>
-                  <th scope="col" className="py-3 pr-6">
-                    Hva
-                  </th>
-                  <th scope="col" className="py-3 pr-6">
-                    Til
-                  </th>
-                  <th scope="col" className="py-3">
-                    Kilde
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {kalender.map((k) => (
-                  <tr key={k.hva} className="border-b border-flyd-linje-mint align-top">
-                    <th scope="row" className="py-4 pr-6 font-display font-semibold">
-                      {k.frist}
-                    </th>
-                    <td className="py-4 pr-6 text-flyd-skifer">{k.hva}</td>
-                    <td className="py-4 pr-6 text-flyd-skifer">{k.til}</td>
-                    <td className="py-4 text-[15px]">{k.kilde}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Tabell
+            navn="Årskalender for aksjeselskap"
+            className="mt-10"
+            bunn="lysmint"
+            forsteKolonne={{ navn: 'Frist' }}
+            kolonner={[
+              { navn: 'Hva', etikett: 'ingen' },
+              { navn: 'Til', etikett: 'foran' },
+              { navn: 'Kilde', etikett: 'foran', liten: true },
+            ]}
+            rader={kalender.map((k) => ({ id: k.hva, tittel: k.frist, celler: [k.hva, k.til, k.kilde] }))}
+          />
         </Container>
       </Section>
 
@@ -361,7 +343,7 @@ export default function FristerAksjeselskapPage() {
                 'Styret er ansvarlig for innsendingen, også når regnskapsfører eller revisor skal sende inn.',
                 'Er årsregnskapet sendt før fristen, kan du rette feil eller mangler innen to uker uten forsinkelsesgebyr. Det gjelder ikke når regnskapet sendes etter fristen.',
                 <>
-                  Forsinkelsesgebyret kan maksimalt bli 69 940 kroner (
+                  Forsinkelsesgebyret kan maksimalt bli 69 940 kroner med satsen for 2026 (
                   <Ekstern href={kilder.forsinkelsesgebyr}>Brønnøysundregistrene, oppdatert 2. januar 2026</Ekstern>).
                 </>,
               ]}
@@ -421,7 +403,8 @@ export default function FristerAksjeselskapPage() {
                   levert (<Ekstern href={kilder.aksjonarregister}>Skatteetaten</Ekstern>).
                 </>,
                 <>
-                  <strong className="font-semibold">Årsregnskapet:</strong> forsinkelsesgebyr på inntil 69 940 kroner (
+                  <strong className="font-semibold">Årsregnskapet:</strong> forsinkelsesgebyr på inntil 69 940 kroner med satsen for
+                  2026 (
                   <Ekstern href={kilder.forsinkelsesgebyr}>Brønnøysundregistrene</Ekstern>).
                 </>,
               ]}

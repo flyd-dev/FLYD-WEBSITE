@@ -7,6 +7,7 @@ import Section from '@/components/Section';
 import Eyebrow from '@/components/Eyebrow';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
+import Tabell from '@/components/Tabell';
 import { ButtonLink, TextLink } from '@/components/Button';
 import { pageMetadata, siteUrl } from '@/lib/seo';
 import { formatDato } from '@/data/artikler';
@@ -146,7 +147,7 @@ const ekstraordinart: { tittel: string; tekst: React.ReactNode }[] = [
   },
   {
     tittel: 'Betal ut',
-    tekst: <>Registreringen tar tid, så start tidlig hvis du vil ha utbyttet i år.</>,
+    tekst: <>Registreringen tar tid, så start i god tid før du trenger pengene.</>,
   },
 ];
 
@@ -177,7 +178,7 @@ export default function LonnEllerUtbyttePage() {
                 <p className="mt-8 max-w-2xl font-display text-ingress font-medium text-flyd-dempet">
                   Det finnes i praksis tre måter å få penger ut av eget aksjeselskap: lønn, utbytte og lån. Lønn gir
                   pensjonsopptjening og teller med for sykepenger. Utbytte krever fri egenkapital og vedtak, og ordinært
-                  utbytte vedtas først på generalforsamlingen neste år. Lån til deg selv skattlegges som hovedregel som
+                  utbytte vedtas først på generalforsamlingen året etter. Lån til deg selv skattlegges som hovedregel som
                   utbytte.
                 </p>
                 <p className="mt-6 text-[15px] text-flyd-dempet">
@@ -187,8 +188,8 @@ export default function LonnEllerUtbyttePage() {
                   <ButtonLink href={kontakt} variant="primary-dark" withArrow>
                     Snakk med oss
                   </ButtonLink>
-                  <ButtonLink href="#for-nyttar" variant="secondary-dark">
-                    Utbytte før nyttår?
+                  <ButtonLink href="#tidspunkt" variant="secondary-dark">
+                    Når kan du ta utbytte?
                   </ButtonLink>
                 </div>
               </div>
@@ -213,34 +214,14 @@ export default function LonnEllerUtbyttePage() {
             <Eyebrow>Kort fortalt</Eyebrow>
             <h2 className={`mt-5 ${h2}`}>Lønn og utbytte side om side</h2>
           </div>
-          <div className="mt-10 max-w-4xl overflow-x-auto" tabIndex={0} role="region" aria-label="Lønn og utbytte side om side">
-            <table className="w-full min-w-[640px] border-collapse text-left text-[16px] leading-relaxed text-flyd-skog">
-              <thead>
-                <tr className="border-b-2 border-flyd-linje-sand font-display text-[15px] font-semibold">
-                  <th scope="col" className="py-3 pr-6">
-                    <span className="sr-only">Tema</span>
-                  </th>
-                  <th scope="col" className="py-3 pr-6">
-                    Lønn
-                  </th>
-                  <th scope="col" className="py-3">
-                    Utbytte
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {sammenligning.map((r) => (
-                  <tr key={r.tema} className="border-b border-flyd-linje-sand align-top">
-                    <th scope="row" className="py-4 pr-6 font-display font-semibold">
-                      {r.tema}
-                    </th>
-                    <td className="py-4 pr-6 text-flyd-skifer">{r.lonn}</td>
-                    <td className="py-4 text-flyd-skifer">{r.utbytte}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Tabell
+            navn="Lønn og utbytte side om side"
+            className="mt-10"
+            bunn="sand"
+            forsteKolonne={{ navn: 'Tema', skjult: true }}
+            kolonner={[{ navn: 'Lønn' }, { navn: 'Utbytte' }]}
+            rader={sammenligning.map((r) => ({ id: r.tema, tittel: r.tema, celler: [r.lonn, r.utbytte] }))}
+          />
           <p className={`mt-6 max-w-3xl ${brod}`}>
             Kilder: <Ekstern href={kilder.skatteloven61}>skatteloven § 6-1</Ekstern>,{' '}
             <Ekstern href={kilder.folketrygdloven232}>folketrygdloven § 23-2</Ekstern>,{' '}
@@ -337,19 +318,19 @@ export default function LonnEllerUtbyttePage() {
         </Container>
       </Section>
 
-      {/* FØR NYTTÅR */}
-      <Section tone="lysmint" id="for-nyttar">
+      {/* NÅR KAN UTBYTTE TAS UT */}
+      <Section tone="lysmint" id="tidspunkt">
         <Container>
           <div className="max-w-3xl">
-            <Eyebrow>Før nyttår</Eyebrow>
-            <h2 className={`mt-5 ${h2}`}>Kan jeg ta ut utbytte før nyttår?</h2>
+            <Eyebrow>Tidspunkt</Eyebrow>
+            <h2 className={`mt-5 ${h2}`}>Når kan jeg ta ut utbytte?</h2>
             <p className={`mt-6 ${brod}`}>
               Ordinært utbytte vedtas på generalforsamlingen på grunnlag av sist godkjente årsregnskap. Utbytte basert på
-              regnskapet for 2025 ble vedtatt, eller ikke, på generalforsamlingen i 2026. Utbytte basert på regnskapet for
-              2026 kan først vedtas i 2027.
+              regnskapet for 2026 kan derfor først vedtas i 2027, når årsregnskapet er godkjent.
             </p>
             <p className={`mt-5 ${brod}`}>
-              Vil du ha utbytte i år, må det være et ekstraordinært utbytte på grunnlag av en mellombalanse (
+              Vil du ta ut årets overskudd før årsregnskapet er godkjent, må det være et ekstraordinært utbytte på grunnlag av
+              en mellombalanse (
               <Ekstern href={kilder.aksjeloven82a}>aksjeloven § 8-2 a</Ekstern>):
             </p>
             <ol className="mt-8 space-y-4">

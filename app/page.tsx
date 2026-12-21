@@ -61,16 +61,17 @@ export default function HomePage() {
             alt="Flyd-teamet i en uformell prat på kontoret"
             className="hero-drift absolute inset-0 h-full w-full object-cover object-[70%_15%]"
           />
-          <div className="overlay-skog-bunn absolute inset-0 lg:hidden" aria-hidden="true" />
+          <div className="overlay-skog-bunn-hoy absolute inset-0 lg:hidden" aria-hidden="true" />
           <div className="overlay-skog absolute inset-0 hidden lg:block" aria-hidden="true" />
 
           <Container className="relative flex items-end pb-12 pt-40 md:pb-16 lg:items-center lg:py-24">
             <div className="max-w-2xl" data-reveal>
               {/* Kickeren står inne i H1, så overskriften begynner med merkenavnet
                   (Google retter «flyd» til «floyd»). Poppins 600, versal, +8 %.
-                  Mint fordi bunnen er Skog – på lys bunn ville den vært Petrol. */}
+                  Mint fra lg, der bunnen er nesten ren Skog. Under lg ligger den over
+                  ansiktene på bildet, og der er den Sand (Mint ga bare 2,4:1). */}
               <h1 className="font-display text-display-xl font-semibold text-flyd-sand">
-                <span className="mb-5 block text-[13px] font-semibold uppercase leading-[1.3] tracking-[0.08em] text-flyd-mint md:mb-6 md:text-[15px]">
+                <span className="mb-5 block text-[13px] font-semibold uppercase leading-[1.3] tracking-[0.08em] text-flyd-sand md:mb-6 md:text-[15px] lg:text-flyd-mint">
                   Flyd AS – regnskap, revisjon, ERP og teknologi
                 </span>{' '}
                 Økonomi og teknologi

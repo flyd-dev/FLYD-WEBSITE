@@ -297,7 +297,7 @@ export default function TrengerRegnskapsforerPage() {
               ]}
             />
             <p className={`mt-5 ${brod}`}>
-              Fra 2027 kommer også krav om e-faktura mellom bedrifter. Les mer om{' '}
+              Fra 2027 gjelder også krav om e-faktura mellom bedrifter. Les mer om{' '}
               <Intern href="/artikler/e-faktura-2027/">e-faktura fra 2027</Intern>.
             </p>
           </div>

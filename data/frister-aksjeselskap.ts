@@ -4,7 +4,8 @@
  * Brønnøysundregistrene og Lovdata 15.10.2026, se `kilder`. Reelle
  * rettighetshavere følger Brønnøysundregistrenes side oppdatert 8.6.2026
  * (14 dager), ikke 31. juli. Spørsmålene brukes både på siden og i
- * FAQPage-JSON-LD. Oppdater `modified`, forsinkelsesgebyret og årstallene hver januar.
+ * FAQPage-JSON-LD. Oppdater `modified`, forsinkelsesgebyret og årstallene hver
+ * januar. Satsen for 2027 var ikke publisert hos Brønnøysundregistrene 21.12.2026.
  */
 export const fristerAs = {
   path: '/artikler/frister-aksjeselskap/',
@@ -13,7 +14,7 @@ export const fristerAs = {
     'Alle viktige frister for AS: aksjonærregisteroppgaven, skattemelding, generalforsamling og årsregnskap – med datoer og hva som skjer ved forsinkelse.',
   h1: 'Frister for aksjeselskap: dette må leveres og når',
   published: '2026-10-15',
-  modified: '2026-10-15',
+  modified: '2026-12-21',
   hero: {
     // Utsnitt (16:9) av om-flyd-teamet.webp, som også brukes på /om-flyd/.
     src: '/header/topp-frister-aksjeselskap.webp',
@@ -53,7 +54,7 @@ export const fristerFaq: { q: string; a: string }[] = [
   },
   {
     q: 'Hvor stort kan forsinkelsesgebyret bli?',
-    a: 'Forsinkelsesgebyret for årsregnskapet kan maksimalt bli 69 940 kroner. Selskapet har ansvaret først. Betaler det ikke, kan styremedlemmene bli personlig og solidarisk ansvarlige. Gebyret kan ikke påklages, men du kan søke om ettergivelse.',
+    a: 'Forsinkelsesgebyret for årsregnskapet kan maksimalt bli 69 940 kroner (sats for 2026). Selskapet har ansvaret først. Betaler det ikke, kan styremedlemmene bli personlig og solidarisk ansvarlige. Gebyret kan ikke påklages, men du kan søke om ettergivelse.',
   },
   {
     q: 'Når må generalforsamlingen holdes?',

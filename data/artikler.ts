@@ -31,6 +31,11 @@ export type Artikkel = {
   published: string;
   modified: string;
   /**
+   * Står øverst i oversikten, uansett dato. Bruk den på én artikkel om gangen,
+   * når noe haster for leserne, og fjern den når det ikke gjør det lenger.
+   */
+  festet?: boolean;
+  /**
    * Kortbilde i oversikten, vises i 16:9 (object-cover). Bruk et bilde
    * artikkelen allerede har, helst toppbildet. Mangler det, får kortet en
    * rolig Petrol-flate i stedet.
@@ -45,6 +50,8 @@ const alle: Artikkel[] = [
     title: eFaktura2027.h1,
     ingress: eFaktura2027.description,
     tema: 'E-faktura og EHF',
+    // Plikten til å sende e-faktura gjelder fra 1.1.2027. Ta bort utover våren 2027.
+    festet: true,
     published: eFaktura2027.published,
     modified: eFaktura2027.modified,
     bilde: eFaktura2027.hero,
@@ -161,9 +168,12 @@ const alle: Artikkel[] = [
   },
 ];
 
-/** Nyeste først. */
+/** Den festede artikkelen først, så de nyeste. */
 export const artikler: Artikkel[] = [...alle].sort(
-  (a, b) => b.published.localeCompare(a.published) || b.modified.localeCompare(a.modified),
+  (a, b) =>
+    Number(b.festet ?? false) - Number(a.festet ?? false) ||
+    b.published.localeCompare(a.published) ||
+    b.modified.localeCompare(a.modified),
 );
 
 const maaneder = [

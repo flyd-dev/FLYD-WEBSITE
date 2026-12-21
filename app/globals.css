@@ -119,6 +119,17 @@ input, textarea, select, button {
     rgb(23 41 42 / 0.2) 100%
   );
 }
+/* Forsiden på mobil og nettbrett: teksten går høyere opp på bildet enn på
+   kortene, så midterste stopp ligger høyere. Sammen med kicker i Sand gir det
+   minst 5,8:1 over ansiktene fra 320 til 1000 px (målt i desember 2026). */
+.overlay-skog-bunn-hoy {
+  background: linear-gradient(
+    0deg,
+    rgb(23 41 42 / 0.95) 0%,
+    rgb(23 41 42 / 0.82) 62%,
+    rgb(23 41 42 / 0.2) 100%
+  );
+}
 
 /* Signaturen «full flyd.»: originalfilen (public/brand/fullflyd-outline.png)
    brukes som maske, slik at den alltid tegnes i Sand på Flyd-teal uten at

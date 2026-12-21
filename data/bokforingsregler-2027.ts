@@ -1,7 +1,7 @@
 /**
  * Artikkelen «Nye bokføringsregler fra 2027» (/artikler/bokforingsregler-2027/).
  * Kilde: brief 15.10.2026 (ideas-board id 23). Fakta er sjekket mot Lovdata og
- * Skatteetaten 15.10.2026, se `kilder`. Hver regel er merket «Gjelder i 2026»
+ * Skatteetaten 15.10.2026, se `kilder`. Hver regel er merket «Gjelder for 2026»
  * eller «Fra 1.1.2027» (`gjelder`). E-fakturadetaljer står i
  * /artikler/e-faktura-2027/, ikke her. Ingen priser og ingen leveringsfrister
  * mot regnskapsfører. Spørsmålene brukes både på siden og i FAQPage-JSON-LD.
@@ -9,7 +9,7 @@
 export type Gjelder = '2026' | '2027';
 
 export const gjelderTekst: Record<Gjelder, string> = {
-  '2026': 'Gjelder i 2026',
+  '2026': 'Gjelder for 2026',
   '2027': 'Fra 1.1.2027',
 };
 
@@ -17,10 +17,10 @@ export const bokforingsregler2027 = {
   path: '/artikler/bokforingsregler-2027/',
   title: 'Nye bokføringsregler 2027 for små ENK – dette endres · Flyd',
   description:
-    'Fra 1.1.2027 får ENK med omsetning på høyst 50 000 kr enklere bokføring. Se hva som endres, hva som gjelder i 2026, og hvem som ikke får lettelsen.',
+    'Fra 1.1.2027 får ENK med omsetning på høyst 50 000 kr enklere bokføring. Se hva som endres, hva som gjelder for 2026, og hvem som ikke får lettelsen.',
   h1: 'Nye bokføringsregler fra 2027: dette endres for små ENK',
   published: '2026-10-15',
-  modified: '2026-10-15',
+  modified: '2026-12-21',
   hero: {
     // Utsnitt (16:9) av kontor/egersund-pult.webp, som også brukes på kontorsidene.
     src: '/header/topp-bokforingsregler-2027.webp',
@@ -71,11 +71,11 @@ export const bokforingsregler2027Faq: { q: string; a: string; gjelder: Gjelder }
   {
     q: 'Gjelder de nye reglene for regnskapsåret 2026?',
     gjelder: '2026',
-    a: 'Nei. Lettelsen i bokføringsforskriften § 1-2 trer i kraft 1. januar 2027. I 2026 gjelder bokføringsreglene fullt ut for alle bokføringspliktige, uansett omsetning.',
+    a: 'Nei. Lettelsen i bokføringsforskriften § 1-2 gjelder fra 1. januar 2027. For 2026 gjelder bokføringsreglene fullt ut for alle bokføringspliktige, uansett omsetning.',
   },
   {
     q: 'Er dette det samme som forenklet næringsspesifikasjon?',
     gjelder: '2026',
-    a: 'Nei. Forenklet næringsspesifikasjon er en del av skattemeldingen: svarer du nei på spørsmålet om driftsinntekter over 50 000 kroner, får du en forenklet versjon (Skatteetaten). Den handler om skattemeldingen, ikke om bokføringen. Lettelsen i bokføringsreglene er en egen regel som først gjelder fra 1. januar 2027.',
+    a: 'Nei. Forenklet næringsspesifikasjon er en del av skattemeldingen: svarer du nei på spørsmålet om driftsinntekter over 50 000 kroner, får du en forenklet versjon (Skatteetaten). Den handler om skattemeldingen, ikke om bokføringen. Lettelsen i bokføringsreglene er en egen regel som gjelder fra 1. januar 2027.',
   },
 ];

@@ -8,6 +8,7 @@ import Eyebrow from '@/components/Eyebrow';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
 import NumberedList from '@/components/NumberedList';
+import Tabell from '@/components/Tabell';
 import { ButtonLink, TextLink } from '@/components/Button';
 import { pageMetadata, siteUrl } from '@/lib/seo';
 import { formatDato } from '@/data/artikler';
@@ -302,34 +303,18 @@ export default function AltinnTilgangPage() {
               må byrået få dem på nytt som tilgangspakker.
             </p>
           </div>
-          <div className="mt-10 max-w-4xl overflow-x-auto" tabIndex={0} role="region" aria-label="Fra Altinn-roller til tilgangspakker">
-            <table className="w-full min-w-[640px] border-collapse text-left text-[16px] leading-relaxed text-flyd-skog">
-              <thead>
-                <tr className="border-b-2 border-flyd-linje-mint font-display text-[15px] font-semibold">
-                  <th scope="col" className="py-3 pr-6">
-                    Dato
-                  </th>
-                  <th scope="col" className="py-3 pr-6">
-                    Hva skjer
-                  </th>
-                  <th scope="col" className="py-3">
-                    Kilde
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {datoer.map((d) => (
-                  <tr key={d.dato} className="border-b border-flyd-linje-mint align-top">
-                    <th scope="row" className="whitespace-nowrap py-4 pr-6 font-display font-semibold">
-                      {d.dato}
-                    </th>
-                    <td className="py-4 pr-6 text-flyd-skifer">{d.hva}</td>
-                    <td className="py-4 text-[15px]">{d.kilde}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Tabell
+            navn="Fra Altinn-roller til tilgangspakker"
+            className="mt-10"
+            bunn="lysmint"
+            fastForste
+            forsteKolonne={{ navn: 'Dato' }}
+            kolonner={[
+              { navn: 'Hva skjer', etikett: 'ingen' },
+              { navn: 'Kilde', etikett: 'foran', liten: true },
+            ]}
+            rader={datoer.map((d) => ({ id: d.dato, tittel: d.dato, celler: [d.hva, d.kilde] }))}
+          />
         </Container>
       </Section>
 
@@ -347,30 +332,14 @@ export default function AltinnTilgangPage() {
               <Ekstern href={kilder.altinnRegnskapsforerPakker}>Altinn</Ekstern>).
             </p>
           </div>
-          <div className="mt-8 max-w-4xl overflow-x-auto" tabIndex={0} role="region" aria-label="Tilgangspakker for regnskapsføreren">
-            <table className="w-full min-w-[560px] border-collapse text-left text-[16px] leading-relaxed text-flyd-skog">
-              <thead>
-                <tr className="border-b-2 border-flyd-linje-sand font-display text-[15px] font-semibold">
-                  <th scope="col" className="py-3 pr-6">
-                    Tilgangspakke
-                  </th>
-                  <th scope="col" className="py-3">
-                    Gir tilgang til
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {regnskapsforerPakker.map((p) => (
-                  <tr key={p.pakke} className="border-b border-flyd-linje-sand align-top">
-                    <th scope="row" className="py-4 pr-6 font-display font-semibold">
-                      {p.pakke}
-                    </th>
-                    <td className="py-4 text-flyd-skifer">{p.gir}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Tabell
+            navn="Tilgangspakker for regnskapsføreren"
+            className="mt-8"
+            bunn="sand"
+            forsteKolonne={{ navn: 'Tilgangspakke' }}
+            kolonner={[{ navn: 'Gir tilgang til' }]}
+            rader={regnskapsforerPakker.map((p) => ({ id: p.pakke, tittel: p.pakke, celler: [p.gir] }))}
+          />
 
           <div className="max-w-3xl">
             <h3 className={h3}>Andre pakker som kan være aktuelle</h3>
@@ -403,8 +372,8 @@ export default function AltinnTilgangPage() {
             <h3 className={h3}>Hva skattemeldingen godtar</h3>
             <p className={`mt-4 ${brod}`}>
               Skatteetaten oppgir at skattemeldingen støtter tilgangspakkene Skatt næring, Regnskapsfører med og uten
-              signeringsrettighet, Ansvarlig revisor, Revisormedarbeider og Revisorattesterer. I overgangsperioden
-              virker også de gamle rollene, blant annet Regnskapsfører med signeringsrett (A0239) og uten (A0240).
+              signeringsrettighet, Ansvarlig revisor, Revisormedarbeider og Revisorattesterer. De gamle
+              rollene, blant annet Regnskapsfører med signeringsrett (A0239) og uten (A0240), gir ikke tilgang lenger:
               «Fra og med 2027 må du ha riktig tilgangspakke for å få tilgang» (
               <Ekstern href={kilder.skatteetatenSelskap}>Skatteetaten</Ekstern>). Rollen Begrenset signeringsrett utgår
               og må gis på nytt som Skatt næring (
@@ -478,12 +447,12 @@ export default function AltinnTilgangPage() {
         </Container>
       </Section>
 
-      {/* FØR 2027 */}
+      {/* SJEKKLISTE FOR 2027 */}
       <Section tone="lysmint" id="for-2027">
         <Container>
           <div className="max-w-3xl">
             <Eyebrow>Sjekkliste</Eyebrow>
-            <h2 className={`mt-5 ${h2}`}>Hva må gjøres før 2027?</h2>
+            <h2 className={`mt-5 ${h2}`}>Er tilgangen på plass for 2027?</h2>
             <Punkter
               linje="mint"
               items={[

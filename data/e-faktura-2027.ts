@@ -11,7 +11,7 @@ export const eFaktura2027 = {
     'Fra 1. januar 2027 må de fleste bedrifter sende EHF-faktura til andre bedrifter. Se hva som gjelder i 2027, 2028 og 2030, og slik gjør du deg klar.',
   h1: 'Påbudt e-faktura fra 2027: hva gjelder, og hvordan gjør du deg klar?',
   published: '2026-10-14',
-  modified: '2026-10-14',
+  modified: '2026-12-21',
   image: {
     url: 'https://www.flyd.no/og/e-faktura-2027.png',
     width: 1200,
@@ -26,11 +26,19 @@ export const eFaktura2027 = {
     height: 900,
     alt: 'Tre rådgivere i Flyd i et møte rundt et bord med bærbare PC-er',
   },
+  // Teksten i figuren (components/EFakturaFigur.tsx).
   figur: {
-    src: '/artikler/e-faktura-2027/figur-e-faktura-flyt.webp',
-    width: 1200,
-    height: 760,
-    alt: 'Figur: avsenderens system sjekker i ELMA om kunden kan motta e-faktura, og fakturaen sendes via Peppol til mottakeren. Plikten til å sende gjelder fra 1.1.2027 og plikten til å motta fra 1.1.2030.',
+    kicker: 'Slik går en e-faktura',
+    tittel: 'Fra avsenderens system til mottakerens system',
+    avsender: { navn: 'Avsender', tekst: 'Lager fakturaen i systemet (EHF-format)' },
+    elma: { navn: 'Oppslag i ELMA', tekst: 'Avsenderens system sjekker om kunden kan motta' },
+    peppol: { navn: 'Peppol', tekst: 'Sikkert nettverk som frakter fakturaen' },
+    mottaker: { navn: 'Mottaker', tekst: 'Fakturaen kommer rett inn i systemet' },
+    datoer: [
+      { dato: '1.1.2027', tekst: 'Plikt til å sende e-faktura til andre bokføringspliktige' },
+      { dato: '1.1.2030', tekst: 'Plikt til å motta e-faktura' },
+    ],
+    merknad: 'En PDF sendt på e-post regnes ikke som e-faktura.',
   },
 };
 

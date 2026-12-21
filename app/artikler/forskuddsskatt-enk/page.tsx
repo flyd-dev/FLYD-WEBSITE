@@ -10,6 +10,7 @@ import JsonLd from '@/components/JsonLd';
 import NumberedList from '@/components/NumberedList';
 import { ButtonLink, TextLink } from '@/components/Button';
 import { pageMetadata, siteUrl } from '@/lib/seo';
+import { formatDato } from '@/data/artikler';
 import { forskuddsskattEnk as a, forskuddsskattFaq, kilder } from '@/data/forskuddsskatt-enk';
 import toppbilde from '@/public/header/topp-forskuddsskatt-enk.webp';
 
@@ -148,19 +149,20 @@ export default function ForskuddsskattEnkPage() {
                 </Eyebrow>
                 <h1 className="mt-5 font-display text-display-xl font-semibold text-flyd-sand">{a.h1}</h1>
                 <p className="mt-8 max-w-2xl font-display text-ingress font-medium text-flyd-dempet">
-                  Går enkeltpersonforetaket bedre enn du la inn i skattekortet, betaler du for lite forskuddsskatt og får
-                  restskatt med rentetillegg. Du kan endre forventet overskudd i skattekortet så mange ganger du vil innen
-                  15. desember. Etter det kan du fortsatt betale tilleggsforskudd innen 31. mai året etter.
+                  Gikk enkeltpersonforetaket bedre enn du la inn i skattekortet, har du betalt for lite forskuddsskatt og
+                  får restskatt med rentetillegg. For 2026 kan du betale tilleggsforskudd innen 31. mai 2027, så slipper du
+                  rentetillegget. For 2027 kan du endre forventet overskudd i skattekortet så mange ganger du vil innen 15.
+                  desember.
                 </p>
                 <p className="mt-6 text-[15px] text-flyd-dempet">
-                  Sist oppdatert <time dateTime={a.modified}>15. oktober 2026</time>.
+                  Sist oppdatert <time dateTime={a.modified}>{formatDato(a.modified)}</time>.
                 </p>
                 <div className="mt-10 flex flex-wrap items-center gap-4">
                   <ButtonLink href={kontakt} variant="primary-dark" withArrow>
                     Snakk med oss
                   </ButtonLink>
-                  <ButtonLink href="#endre" variant="secondary-dark">
-                    Slik endrer du skattekortet
+                  <ButtonLink href="#tilleggsforskudd" variant="secondary-dark">
+                    Slik betaler du tilleggsforskudd
                   </ButtonLink>
                 </div>
               </div>
@@ -186,11 +188,11 @@ export default function ForskuddsskattEnkPage() {
             <h2 className={`mt-5 ${h2}`}>Det viktigste på ett minutt</h2>
             <Punkter
               items={[
-                'Forskuddsskatt for ENK betales i fire terminer: 15. mars, 15. juni, 15. september og 15. desember.',
-                'Du kan endre skattekortet selv innen 15. desember. Da beregnes ny forskuddsskatt.',
-                'Etter 15. desember må du kontakte Skatteetaten via skjema for å endre.',
-                'Tilleggsforskudd har frist 31. mai året etter. For inntektsåret 2026 er det mandag 31. mai 2027.',
                 'Betaler du for lite, får du restskatt med rentetillegg, beregnet fra 1. juli i inntektsåret.',
+                'Har du betalt for lite for 2026, kan du betale tilleggsforskudd innen mandag 31. mai 2027. Da slipper du rentetillegg på det beløpet.',
+                'Forskuddsskatten for 2027 betales i fire terminer: 15. mars, 15. juni, 15. september og 15. desember.',
+                'Du kan endre skattekortet for 2027 selv innen 15. desember 2027. Da beregnes ny forskuddsskatt.',
+                'Etter 15. desember må du kontakte Skatteetaten via skjema for å endre skattekortet for inneværende år.',
               ]}
             />
           </div>
@@ -225,6 +227,69 @@ export default function ForskuddsskattEnkPage() {
         </Container>
       </Section>
 
+      {/* TILLEGGSFORSKUDD */}
+      <Section tone="sand" id="tilleggsforskudd">
+        <Container>
+          <div className="max-w-3xl">
+            <Eyebrow>31. mai</Eyebrow>
+            <h2 className={`mt-5 ${h2}`}>Betalte du for lite i 2026? Betal tilleggsforskudd</h2>
+            <p className={`mt-6 ${brod}`}>
+              Ser du etter nyttår at forskuddsskatten ble for lav, kan du betale tilleggsforskudd. Betaler du innen
+              fristen, slipper du rentetillegg på restskatten (
+              <Ekstern href={kilder.tilleggsforskudd}>Skatteetaten</Ekstern>).
+            </p>
+            <Punkter
+              items={[
+                'Fristen er 31. mai året etter inntektsåret. Faller den på en helg eller helligdag, flyttes den til første virkedag etter. For inntektsåret 2026 er fristen mandag 31. mai 2027.',
+                'KID og kontonummer står i opplysningene som fulgte med skattemeldingen. Mangler du dem, kan du lage KID hos Skatteetaten.',
+                'Med feil KID eller for sen betaling kan beløpet bli ikke godkjent som tilleggsforskudd. Da kan du få det tilbakebetalt før skatteoppgjøret, eller det brukes til forskudd på restskatt.',
+                'Du kan klage innen 3 uker fra du fikk beskjed om at beløpet ikke ble godkjent.',
+              ]}
+            />
+          </div>
+        </Container>
+      </Section>
+
+      {/* FOR LITE */}
+      <Section tone="lysmint" id="for-lite">
+        <Container>
+          <div className="max-w-3xl">
+            <Eyebrow>Restskatt</Eyebrow>
+            <h2 className={`mt-5 ${h2}`}>Hva skjer hvis du betaler for lite?</h2>
+            <p className={`mt-6 ${brod}`}>
+              Blir skatten i skatteoppgjøret høyere enn det du har betalt i forskudd og trekk, får du restskatt. For
+              enkeltpersonforetak deles restskatt over 1 000 kroner i to fakturaer. Fristene avhenger av når
+              skatteoppgjøret ditt er klart (<Ekstern href={kilder.restskatt}>Skatteetaten</Ekstern>).
+            </p>
+
+            <h3 className={h3}>Rentetillegg</h3>
+            <p className={`mt-4 ${brod}`}>
+              For ENK beregnes rentetillegget fra 1. juli i inntektsåret fram til forfall for første termin av
+              restskatten. Satsen fastsettes for hvert inntektsår. For inntektsåret 2025 er den 3,12 prosent. Satsen for
+              inntektsåret 2026 var ikke publisert på{' '}
+              <Ekstern href={kilder.rentesatser}>Skatteetatens satsside</Ekstern> 21. desember 2026.
+            </p>
+            <p className={`mt-5 ${brod}`}>
+              Skatteetatens eget regneeksempel: har du betalt 20 000 kroner for lite for 2025, blir rentetillegget 711
+              kroner med 3,12 prosent fra 1. juli 2025 til 20. august 2026 (
+              <Ekstern href={kilder.restskatt}>Skatteetaten</Ekstern>).
+            </p>
+
+            <h3 className={h3}>Betaler du ikke ved forfall</h3>
+            <p className={`mt-4 ${brod}`}>
+              Da løper det forsinkelsesrenter fra forfall til betaling. Satsen justeres to ganger i året, så vi oppgir
+              den ikke her (<Ekstern href={kilder.restskatt}>Skatteetaten</Ekstern>).
+            </p>
+
+            <h3 className={h3}>Betaler du for mye</h3>
+            <p className={`mt-4 ${brod}`}>
+              Da får du pengene tilbake etter skatteoppgjøret, med rentegodtgjørelse. For inntektsåret 2025 er satsen
+              3,12 prosent (<Ekstern href={kilder.rentesatser}>Skatteetaten</Ekstern>).
+            </p>
+          </div>
+        </Container>
+      </Section>
+
       {/* NÅR BØR DU ENDRE */}
       <Section tone="sand" id="nar">
         <Container>
@@ -232,8 +297,9 @@ export default function ForskuddsskattEnkPage() {
             <Eyebrow>Sjekkliste</Eyebrow>
             <h2 className={`mt-5 ${h2}`}>Når bør du endre skattekortet?</h2>
             <p className={`mt-6 ${brod}`}>
-              Gå gjennom resultatet etter tredje kvartal, i oktober eller november. Da har du tid til å endre før 15.
-              desember. Endre skattekortet hvis:
+              Logg inn når skattekortet for det nye året er klart, og sjekk at forventet overskudd stemmer. Gå så gjennom
+              resultatet etter tredje kvartal, i oktober eller november. Da har du tid til å endre før 15. desember. Endre
+              skattekortet hvis:
             </p>
             <Punkter
               items={[
@@ -283,69 +349,6 @@ export default function ForskuddsskattEnkPage() {
             <p className={`mt-8 ${brod}`}>
               Du kan endre så mange ganger du vil innen 15. desember (
               <Ekstern href={kilder.forskuddsskattEnk}>Skatteetaten</Ekstern>).
-            </p>
-          </div>
-        </Container>
-      </Section>
-
-      {/* TILLEGGSFORSKUDD */}
-      <Section tone="sand" id="tilleggsforskudd">
-        <Container>
-          <div className="max-w-3xl">
-            <Eyebrow>31. mai</Eyebrow>
-            <h2 className={`mt-5 ${h2}`}>For sent å endre? Betal tilleggsforskudd</h2>
-            <p className={`mt-6 ${brod}`}>
-              Ser du etter nyttår at forskuddsskatten ble for lav, kan du betale tilleggsforskudd. Betaler du innen
-              fristen, slipper du rentetillegg på restskatten (
-              <Ekstern href={kilder.tilleggsforskudd}>Skatteetaten</Ekstern>).
-            </p>
-            <Punkter
-              items={[
-                'Fristen er 31. mai året etter inntektsåret. Faller den på en helg eller helligdag, flyttes den til første virkedag etter. For inntektsåret 2026 er fristen mandag 31. mai 2027.',
-                'KID og kontonummer står i opplysningene som fulgte med skattemeldingen. Mangler du dem, kan du lage KID hos Skatteetaten.',
-                'Med feil KID eller for sen betaling kan beløpet bli ikke godkjent som tilleggsforskudd. Da kan du få det tilbakebetalt før skatteoppgjøret, eller det brukes til forskudd på restskatt.',
-                'Du kan klage innen 3 uker fra du fikk beskjed om at beløpet ikke ble godkjent.',
-              ]}
-            />
-          </div>
-        </Container>
-      </Section>
-
-      {/* FOR LITE */}
-      <Section tone="lysmint" id="for-lite">
-        <Container>
-          <div className="max-w-3xl">
-            <Eyebrow>Restskatt</Eyebrow>
-            <h2 className={`mt-5 ${h2}`}>Hva skjer hvis du betaler for lite?</h2>
-            <p className={`mt-6 ${brod}`}>
-              Blir skatten i skatteoppgjøret høyere enn det du har betalt i forskudd og trekk, får du restskatt. For
-              enkeltpersonforetak deles restskatt over 1 000 kroner i to fakturaer. Fristene avhenger av når
-              skatteoppgjøret ditt er klart (<Ekstern href={kilder.restskatt}>Skatteetaten</Ekstern>).
-            </p>
-
-            <h3 className={h3}>Rentetillegg</h3>
-            <p className={`mt-4 ${brod}`}>
-              For ENK beregnes rentetillegget fra 1. juli i inntektsåret fram til forfall for første termin av
-              restskatten. Satsen fastsettes for hvert inntektsår. For inntektsåret 2025 er den 3,12 prosent. Satsen for
-              inntektsåret 2026 var ikke publisert på{' '}
-              <Ekstern href={kilder.rentesatser}>Skatteetatens satsside</Ekstern> da denne artikkelen ble skrevet.
-            </p>
-            <p className={`mt-5 ${brod}`}>
-              Skatteetatens eget regneeksempel: har du betalt 20 000 kroner for lite for 2025, blir rentetillegget 711
-              kroner med 3,12 prosent fra 1. juli 2025 til 20. august 2026 (
-              <Ekstern href={kilder.restskatt}>Skatteetaten</Ekstern>).
-            </p>
-
-            <h3 className={h3}>Betaler du ikke ved forfall</h3>
-            <p className={`mt-4 ${brod}`}>
-              Da løper det forsinkelsesrenter fra forfall til betaling. Satsen justeres to ganger i året, så vi oppgir
-              den ikke her (<Ekstern href={kilder.restskatt}>Skatteetaten</Ekstern>).
-            </p>
-
-            <h3 className={h3}>Betaler du for mye</h3>
-            <p className={`mt-4 ${brod}`}>
-              Da får du pengene tilbake etter skatteoppgjøret, med rentegodtgjørelse. For inntektsåret 2025 er satsen
-              3,12 prosent (<Ekstern href={kilder.rentesatser}>Skatteetaten</Ekstern>).
             </p>
           </div>
         </Container>
@@ -402,15 +405,15 @@ export default function ForskuddsskattEnkPage() {
                 Usikker på hva årets overskudd blir?
               </h2>
               <p className="mt-6 text-[17px] leading-[1.65] text-flyd-dempet">
-                Vi ser over tallene før 15. desember, så du slipper overraskelser i skatteoppgjøret. Vi hjelper deg med:
+                Vi ser over tallene sammen med deg, så du slipper overraskelser i skatteoppgjøret. Vi hjelper deg med:
               </p>
               <NumberedList
                 tone="dark"
                 className="mt-8"
                 items={[
-                  'Gjennomgang av resultatet etter tredje kvartal.',
-                  'Riktig forventet overskudd i skattekortet.',
                   'Tilleggsforskudd før 31. mai hvis forskuddet ble for lavt.',
+                  'Riktig forventet overskudd i skattekortet.',
+                  'Gjennomgang av resultatet etter tredje kvartal.',
                   'Regnskap og skattemelding for enkeltpersonforetaket.',
                 ]}
               />

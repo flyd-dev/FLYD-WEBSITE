@@ -2,9 +2,10 @@
  * Artikkelen «ENK eller AS?» (/artikler/enk-eller-as/).
  * Kilde: brief 15.10.2026 (ideas-board id 20). Fakta og satser er sjekket mot
  * Skatteetaten, Lovdata og Brønnøysundregistrene 15.10.2026, se `kilder`.
- * Ingen priser. Satsene gjelder 2026; satsene for 2027 var ikke vedtatt da
- * artikkelen ble skrevet. Oppdater hver januar. Spørsmålene brukes både på
- * siden og i FAQPage-JSON-LD.
+ * Ingen priser. Satsene gjelder 2027 og er sjekket mot regjeringens og
+ * Skatteetatens satssider 21.12.2026 (trygdeavgiften på næringsinntekt gikk fra
+ * 10,8 til 10,7 prosent, resten er uendret). Oppdater hvert årsskifte.
+ * Spørsmålene brukes både på siden og i FAQPage-JSON-LD.
  */
 export const enkEllerAs = {
   path: '/artikler/enk-eller-as/',
@@ -13,7 +14,7 @@ export const enkEllerAs = {
     'ENK eller aksjeselskap? Se forskjellene i ansvar, skatt og formelle krav, tegn på at det er på tide å bytte, og hvordan du omdanner ENK til AS skattefritt.',
   h1: 'ENK eller AS? Slik vet du når det er på tide å bytte',
   published: '2026-10-15',
-  modified: '2026-10-15',
+  modified: '2026-12-21',
   hero: {
     // Utsnitt (16:9) av kontor/moi-prat.webp, som også brukes på kontorsiden for Moi.
     src: '/header/topp-enk-eller-as.webp',
@@ -41,7 +42,8 @@ export const kilder = {
   nyttEnk: 'https://www.skatteetaten.no/bedrift-og-organisasjon/starte-og-drive/ny-som-naringsdrivende/nytt-enk/',
   inngangsverdi:
     'https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/aksjer-og-verdipapirer/om/fastsette-inngangsverdien/skattefri-omdanning-fra-enkeltpersonsforetak-eller-selskap-med-deltakerfastsetting-til-aksjeselskapa/',
-  forskuddsutskrivingen: 'https://www.skatteetaten.no/rettskilder/type/uttalelser/uttalelser/forskuddsutskrivingen-2026/',
+  skattesatser2027:
+    'https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skatte-og-avgiftssatser/skattesatser-2027/id3173438/',
   regnskapSkatteetaten:
     'https://www.skatteetaten.no/bedrift-og-organisasjon/starte-og-drive/rutiner-regnskap-og-kassasystem/gode-rutiner-for-daglig-drift/regnskap/',
   skattemeldingEnk: 'https://www.skatteetaten.no/bedrift-og-organisasjon/skatt/skattemelding-naringsdrivende/selskap/enk/',

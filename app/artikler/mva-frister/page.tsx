@@ -10,7 +10,8 @@ import JsonLd from '@/components/JsonLd';
 import NumberedList from '@/components/NumberedList';
 import { ButtonLink, TextLink } from '@/components/Button';
 import { pageMetadata, siteUrl } from '@/lib/seo';
-import { mvaFrister as a, mvaFaq, kilder, terminer2026 } from '@/data/mva-frister';
+import { formatDato } from '@/data/artikler';
+import { mvaFrister as a, mvaFaq, kilder, terminer } from '@/data/mva-frister';
 import toppbilde from '@/public/header/topp-mva-frister.webp';
 
 // Tittelen har allerede « · Flyd», så den settes som absolutt tittel. Eget
@@ -122,14 +123,14 @@ export default function MvaFristerPage() {
                   31. august. Små virksomheter kan søke om å levere én gang i året.
                 </p>
                 <p className="mt-6 text-[15px] text-flyd-dempet">
-                  Sist oppdatert <time dateTime={a.modified}>15. oktober 2026</time>.
+                  Sist oppdatert <time dateTime={a.modified}>{formatDato(a.modified)}</time>.
                 </p>
                 <div className="mt-10 flex flex-wrap items-center gap-4">
                   <ButtonLink href={kontakt} variant="primary-dark" withArrow>
                     Snakk med oss
                   </ButtonLink>
                   <ButtonLink href="#frister" variant="secondary-dark">
-                    Se fristene for 2026
+                    Se fristene for 2027
                   </ButtonLink>
                 </div>
               </div>
@@ -159,19 +160,19 @@ export default function MvaFristerPage() {
                 'Du leverer og betaler innen samme frist.',
                 'Har du høyst 1 million kroner i mva-pliktig omsetning og uttak i året, kan du søke om årstermin med frist 10. mars.',
                 'Mva-meldingen skal leveres også når omsetningen er null.',
-                'Faller fristen på lørdag, søndag eller helligdag, flyttes den til nærmeste virkedag, både for levering og betaling. I 2026 ble lørdag 10. oktober til mandag 12. oktober.',
+                'Faller fristen på lørdag, søndag eller helligdag, flyttes den til nærmeste virkedag, både for levering og betaling. I 2027 gjelder det 10. april (blir mandag 12. april) og 10. oktober (blir mandag 11. oktober).',
               ]}
             />
           </div>
         </Container>
       </Section>
 
-      {/* FRISTER 2026 */}
+      {/* FRISTER 2027 */}
       <Section tone="lysmint" id="frister">
         <Container>
           <div className="max-w-3xl">
-            <Eyebrow>Frister 2026</Eyebrow>
-            <h2 className={`mt-5 ${h2}`}>Mva-fristene for 2026</h2>
+            <Eyebrow>Frister 2027</Eyebrow>
+            <h2 className={`mt-5 ${h2}`}>Mva-fristene i 2027</h2>
             <p className={`mt-6 ${brod}`}>
               Fristene under gjelder alminnelig tomånedlig termin, og de er frister for både levering og betaling (
               <Ekstern href={kilder.forskrift}>skatteforvaltningsforskriften § 8-3-10</Ekstern>,{' '}
@@ -195,8 +196,8 @@ export default function MvaFristerPage() {
                 </tr>
               </thead>
               <tbody>
-                {terminer2026.map((t) => (
-                  <tr key={t.termin} className="border-b border-flyd-linje-mint align-top">
+                {terminer.map((t) => (
+                  <tr key={t.iso} className="border-b border-flyd-linje-mint align-top">
                     <th scope="row" className="whitespace-nowrap py-4 pr-6 font-display font-semibold">
                       {t.termin}
                     </th>
@@ -226,10 +227,10 @@ export default function MvaFristerPage() {
               <Ekstern href={kilder.fristberegning}>skatteforvaltningsloven § 5-5</Ekstern> og{' '}
               <Ekstern href={kilder.domstolloven}>domstolloven § 149</Ekstern>, som forlenger en frist som ender på en
               lørdag eller helgedag. Betalingsfristen flyttes etter{' '}
-              <Ekstern href={kilder.skattebetalingsloven}>skattebetalingsloven § 10-2</Ekstern>. I 2026 gjaldt det 4.
-              termin: 10. oktober var en lørdag, og Skatteetatens{' '}
-              <Ekstern href={kilder.skattekalender}>skattekalender</Ekstern> oppga mandag 12. oktober som frist for
-              levering og betaling.
+              <Ekstern href={kilder.skattebetalingsloven}>skattebetalingsloven § 10-2</Ekstern>. I 2027 gjelder det to
+              terminer: 10. april er en lørdag, og 10. oktober er en søndag. Skatteetatens{' '}
+              <Ekstern href={kilder.skattekalender}>skattekalender</Ekstern> oppgir mandag 12. april og mandag 11. oktober
+              som frister for levering og betaling.
             </p>
           </div>
         </Container>
@@ -355,9 +356,8 @@ export default function MvaFristerPage() {
             <p className={`mt-6 ${brod}`}>
               Ja. For å fylle ut og sende inn mva-meldingen trengs tilgangspakken «Merverdiavgift» eller «Regnskapsfører
               med signeringsrettighet» i Altinn. Daglig leder og styreleder får «Merverdiavgift» automatisk.
-              Regnskapsfører uten signeringsrett kan fylle ut meldingen, men ikke sende den inn. Skatteetaten skriver
-              at roller og rolledelegeringer i gamle Altinn fjernes 1. januar 2027, og at du da må ha riktig
-              tilgangspakke (<Ekstern href={kilder.mvaMelding}>Skatteetaten</Ekstern>).
+              Regnskapsfører uten signeringsrett kan fylle ut meldingen, men ikke sende den inn. Fra 1. januar 2027
+              gjelder ikke roller og rolledelegeringer fra gamle Altinn lenger, så da må du ha riktig tilgangspakke (<Ekstern href={kilder.mvaMelding}>Skatteetaten</Ekstern>).
             </p>
           </div>
         </Container>

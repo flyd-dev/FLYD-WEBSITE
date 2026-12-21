@@ -121,9 +121,8 @@ export default function SkattefrieGaverStyretPage() {
                 </Eyebrow>
                 <h1 className="mt-5 font-display text-display-xl font-semibold text-flyd-sand">{a.h1}</h1>
                 <p className="mt-8 max-w-2xl font-display text-ingress font-medium text-flyd-dempet">
-                  Vil dere gi styremedlemmer og varamedlemmer en gave som takk for innsatsen i år? Da kan det lønne seg å
-                  kjenne reglene for skattefrie gaver. Her er en kort oversikt over det som gjelder i aksjeselskap – og det
-                  dere bør tenke på før nyttår.
+                  Vil dere gi styremedlemmer og varamedlemmer en gave som takk for innsatsen? Da kan det lønne seg å
+                  kjenne reglene for skattefrie gaver. Her er en kort oversikt over det som gjelder i aksjeselskap.
                 </p>
                 <p className="mt-6 text-[15px] text-flyd-dempet">
                   Sist oppdatert <time dateTime={a.modified}>{formatDato(a.modified)}</time>.

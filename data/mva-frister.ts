@@ -1,18 +1,20 @@
 /**
  * Artikkelen «Mva-frister» (/artikler/mva-frister/).
  * Kilde: brief 13.10.2026. Frister og beløp er sjekket mot Skatteetaten og
- * Lovdata 15.10.2026, se `kilder`. Utsettelse er utelatt (ingen gjeldende
- * offisiell kilde funnet). Spørsmålene brukes både på siden og i
- * FAQPage-JSON-LD. Oppdater `modified` og fristtabellen hver januar.
+ * Lovdata 15.10.2026, se `kilder`. Datoene for 2027 er sjekket mot Skatteetatens
+ * skattekalender 21.12.2026 (10. februar 2028 følger av forskriften, kalenderen
+ * har den ikke ennå). Utsettelse er utelatt (ingen gjeldende offisiell kilde
+ * funnet). Spørsmålene brukes både på siden og i FAQPage-JSON-LD. Oppdater
+ * `modified`, fristtabellen og årstallene i teksten hver desember.
  */
 export const mvaFrister = {
   path: '/artikler/mva-frister/',
-  title: 'Mva-frister 2026 – alle terminer og årstermin · Flyd',
+  title: 'Mva-frister 2027 – alle terminer og årstermin · Flyd',
   description:
-    'Oversikt over fristene for mva-melding og betaling i 2026, hvem som kan levere én gang i året, og hva som skjer om du leverer for sent.',
+    'Oversikt over fristene for mva-melding og betaling i 2027, hvem som kan levere én gang i året, og hva som skjer om du leverer for sent.',
   h1: 'Mva-frister: når skal mva-meldingen leveres og betales?',
   published: '2026-10-15',
-  modified: '2026-10-15',
+  modified: '2026-12-21',
   hero: {
     // Utsnitt (16:9) av office-3.webp, som også brukes på /karriere/.
     src: '/header/topp-mva-frister.webp',
@@ -37,26 +39,36 @@ export const kilder = {
   skatteforvaltningsloven: 'https://lovdata.no/dokument/NL/lov/2016-05-27-14/KAPITTEL_8',
 };
 
-/** Alminnelige tomånedlige terminer for 2026. Fristene gjelder både levering og betaling. */
-export const terminer2026: { termin: string; periode: string; frist: string; iso: string; merknad?: string }[] = [
-  { termin: '1. termin', periode: 'Januar–februar', frist: '10. april 2026', iso: '2026-04-10' },
-  { termin: '2. termin', periode: 'Mars–april', frist: '10. juni 2026', iso: '2026-06-10' },
-  { termin: '3. termin', periode: 'Mai–juni', frist: '31. august 2026', iso: '2026-08-31' },
+/**
+ * Alminnelige tomånedlige terminer med frist i 2027, pluss siste termin for
+ * 2027. Fristene gjelder både levering og betaling.
+ */
+export const terminer: { termin: string; periode: string; frist: string; iso: string; merknad?: string }[] = [
+  { termin: '6. termin', periode: 'November–desember 2026', frist: '10. februar 2027', iso: '2027-02-10' },
+  {
+    termin: '1. termin',
+    periode: 'Januar–februar 2027',
+    frist: '12. april 2027',
+    iso: '2027-04-12',
+    merknad: '10. april er en lørdag',
+  },
+  { termin: '2. termin', periode: 'Mars–april 2027', frist: '10. juni 2027', iso: '2027-06-10' },
+  { termin: '3. termin', periode: 'Mai–juni 2027', frist: '31. august 2027', iso: '2027-08-31' },
   {
     termin: '4. termin',
-    periode: 'Juli–august',
-    frist: '12. oktober 2026',
-    iso: '2026-10-12',
-    merknad: '10. oktober var en lørdag',
+    periode: 'Juli–august 2027',
+    frist: '11. oktober 2027',
+    iso: '2027-10-11',
+    merknad: '10. oktober er en søndag',
   },
-  { termin: '5. termin', periode: 'September–oktober', frist: '10. desember 2026', iso: '2026-12-10' },
-  { termin: '6. termin', periode: 'November–desember', frist: '10. februar 2027', iso: '2027-02-10' },
+  { termin: '5. termin', periode: 'September–oktober 2027', frist: '10. desember 2027', iso: '2027-12-10' },
+  { termin: '6. termin', periode: 'November–desember 2027', frist: '10. februar 2028', iso: '2028-02-10' },
 ];
 
 export const mvaFaq: { q: string; a: string }[] = [
   {
-    q: 'Hva var fristen for mva i oktober 2026?',
-    a: 'Mandag 12. oktober 2026, for 4. termin (juli–august). Den vanlige fristen er 10. oktober, men den falt på en lørdag. En frist som ender på lørdag eller helgedag, flyttes til nærmeste virkedag: leveringsfristen etter skatteforvaltningsloven § 5-5 og domstolloven § 149, betalingsfristen etter skattebetalingsloven § 10-2.',
+    q: 'Hva er fristen for mva i april 2027?',
+    a: 'Mandag 12. april 2027, for 1. termin (januar–februar). Den vanlige fristen er 10. april, men i 2027 er det en lørdag. En frist som ender på lørdag eller helgedag, flyttes til nærmeste virkedag: leveringsfristen etter skatteforvaltningsloven § 5-5 og domstolloven § 149, betalingsfristen etter skattebetalingsloven § 10-2.',
   },
   {
     q: 'Når er siste mva-frist for 2026?',
@@ -76,6 +88,6 @@ export const mvaFaq: { q: string; a: string }[] = [
   },
   {
     q: 'Kan regnskapsføreren levere mva-meldingen for meg?',
-    a: 'Ja. For å sende inn mva-meldingen trengs tilgangspakken «Merverdiavgift» eller «Regnskapsfører med signeringsrettighet» i Altinn. Regnskapsfører uten signeringsrett kan fylle ut meldingen, men ikke sende den. Fra 1. januar 2027 fjernes de gamle Altinn-rollene.',
+    a: 'Ja. For å sende inn mva-meldingen trengs tilgangspakken «Merverdiavgift» eller «Regnskapsfører med signeringsrettighet» i Altinn. Regnskapsfører uten signeringsrett kan fylle ut meldingen, men ikke sende den. Fra 1. januar 2027 gir ikke de gamle Altinn-rollene tilgang lenger.',
   },
 ];

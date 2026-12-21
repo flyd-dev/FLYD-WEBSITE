@@ -7,8 +7,10 @@ import Section from '@/components/Section';
 import Eyebrow from '@/components/Eyebrow';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
+import Tabell from '@/components/Tabell';
 import { ButtonLink, TextLink } from '@/components/Button';
 import { pageMetadata, siteUrl } from '@/lib/seo';
+import { formatDato } from '@/data/artikler';
 import { enkEllerAs as a, enkEllerAsFaq, kilder } from '@/data/enk-eller-as';
 import toppbilde from '@/public/header/topp-enk-eller-as.webp';
 
@@ -190,7 +192,7 @@ export default function EnkEllerAsPage() {
                   nyttår det naturlige tidspunktet.
                 </p>
                 <p className="mt-6 text-[15px] text-flyd-dempet">
-                  Sist oppdatert <time dateTime={a.modified}>15. oktober 2026</time>.
+                  Sist oppdatert <time dateTime={a.modified}>{formatDato(a.modified)}</time>.
                 </p>
                 <div className="mt-10 flex flex-wrap items-center gap-4">
                   <ButtonLink href={kontakt} variant="primary-dark" withArrow>
@@ -222,39 +224,19 @@ export default function EnkEllerAsPage() {
             <Eyebrow>Kort fortalt</Eyebrow>
             <h2 className={`mt-5 ${h2}`}>ENK og AS side om side</h2>
           </div>
-          <div className="mt-10 max-w-4xl overflow-x-auto" tabIndex={0} role="region" aria-label="ENK og AS side om side">
-            <table className="w-full min-w-[640px] border-collapse text-left text-[16px] leading-relaxed text-flyd-skog">
-              <thead>
-                <tr className="border-b-2 border-flyd-linje-sand font-display text-[15px] font-semibold">
-                  <th scope="col" className="py-3 pr-6">
-                    <span className="sr-only">Tema</span>
-                  </th>
-                  <th scope="col" className="py-3 pr-6">
-                    Enkeltpersonforetak
-                  </th>
-                  <th scope="col" className="py-3">
-                    Aksjeselskap
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {sammenligning.map((r) => (
-                  <tr key={r.tema} className="border-b border-flyd-linje-sand align-top">
-                    <th scope="row" className="py-4 pr-6 font-display font-semibold">
-                      {r.tema}
-                    </th>
-                    <td className="py-4 pr-6 text-flyd-skifer">{r.enk}</td>
-                    <td className="py-4 text-flyd-skifer">{r.as}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Tabell
+            navn="ENK og AS side om side"
+            className="mt-10"
+            bunn="sand"
+            forsteKolonne={{ navn: 'Tema', skjult: true }}
+            kolonner={[{ navn: 'Enkeltpersonforetak' }, { navn: 'Aksjeselskap' }]}
+            rader={sammenligning.map((r) => ({ id: r.tema, tittel: r.tema, celler: [r.enk, r.as] }))}
+          />
           <p className={`mt-6 max-w-3xl ${brod}`}>
             Kilder: <Ekstern href={kilder.brregEnk}>Brønnøysundregistrene</Ekstern>,{' '}
             <Ekstern href={kilder.aksjeloven12}>aksjeloven § 1-2</Ekstern> og{' '}
             <Ekstern href={kilder.aksjeloven31}>§ 3-1</Ekstern>,{' '}
-            <Ekstern href={kilder.forskuddsutskrivingen}>Skatteetaten</Ekstern> og{' '}
+            <Ekstern href={kilder.skattesatser2027}>regjeringens skattesatser</Ekstern> og{' '}
             <Ekstern href={kilder.regnskapSkatteetaten}>Skatteetaten om regnskap</Ekstern>.
           </p>
         </Container>
@@ -288,14 +270,13 @@ export default function EnkEllerAsPage() {
             <Eyebrow>Skatt</Eyebrow>
             <h2 className={`mt-5 ${h2}`}>Skatt: hvordan det skiller seg</h2>
             <p className={`mt-6 ${brod}`}>
-              Satsene under gjelder 2026 (<Ekstern href={kilder.forskuddsutskrivingen}>Skatteetaten, Forskuddsutskrivingen 2026</Ekstern>
-              ). Satsene for 2027 var ikke vedtatt da denne artikkelen ble skrevet.
+              Satsene under gjelder 2027 (<Ekstern href={kilder.skattesatser2027}>regjeringen.no, Skattesatser 2027</Ekstern>).
             </p>
 
             <h3 className={h3}>Enkeltpersonforetak</h3>
             <p className={`mt-4 ${brod}`}>
               Overskuddet skattes løpende hos deg, enten du tar pengene ut eller ikke. Det skattes som alminnelig inntekt
-              med 22 prosent, og i tillegg betaler du trygdeavgift på 10,8 prosent og trinnskatt av personinntekten fra
+              med 22 prosent, og i tillegg betaler du trygdeavgift på 10,7 prosent og trinnskatt av personinntekten fra
               næringen. Skatten betales som{' '}
               <Link href="/artikler/forskuddsskatt-enk/" className={lenke}>
                 forskuddsskatt
