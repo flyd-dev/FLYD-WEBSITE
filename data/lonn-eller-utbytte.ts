@@ -8,7 +8,9 @@
  * generalforsamlingen etter fagretting fra Thomas Haaland (24.11.2026), og
  * påminnelsen om protokoll og fri egenkapital kom i tillegg (26.11.2026).
  * 21.12.2026: «før nyttår» er tatt ut av titler og tekst, så artikkelen gjelder
- * hele året. Reglene er de samme.
+ * hele året. Reglene er de samme. Tilleggsutbytte (aksjeloven §§ 8-1 og 8-2) kom
+ * med samme dag, fordi svaret om utbytte før årsregnskapet er godkjent var for
+ * bastant.
  */
 export const lonnEllerUtbytte = {
   path: '/artikler/lonn-eller-utbytte/',
@@ -61,7 +63,7 @@ export const lonnEllerUtbytteFaq: { q: string; a: string }[] = [
   },
   {
     q: 'Kan jeg ta ut utbytte før årsregnskapet er godkjent?',
-    a: 'Bare som ekstraordinært utbytte. Det krever en mellombalanse med balansedag høyst seks måneder før vedtaket, revidert hvis selskapet har revisor. Mellombalansen sendes til Regnskapsregisteret, og utbyttet kan først betales ut når den er registrert og kunngjort (aksjeloven § 8-2 a). Ordinært utbytte for 2026 vedtas på generalforsamlingen i 2027.',
+    a: 'Årets overskudd kan du bare ta ut som ekstraordinært utbytte. Det krever en mellombalanse med balansedag høyst seks måneder før vedtaket, revidert hvis selskapet har revisor. Mellombalansen sendes til Regnskapsregisteret, og utbyttet kan først betales ut når den er registrert og kunngjort (aksjeloven § 8-2 a). Har selskapet fri egenkapital igjen etter det sist godkjente årsregnskapet, kan generalforsamlingen vedta å dele ut den som tilleggsutbytte uten mellombalanse (§§ 8-1 og 8-2).',
   },
   {
     q: 'Kan jeg låne penger fra eget AS?',

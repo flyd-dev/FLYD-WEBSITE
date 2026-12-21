@@ -245,7 +245,7 @@ export const services: (Service | EgenTjeneste)[] = [
         },
         {
           title: 'Arbeidsgiveravgift og finansskatt',
-          text: 'Arbeidsgiveravgift og finansskatt betales per termin på to måneder. Første frist i kalenderåret er 15. mars, deretter den 15. annenhver måned. Faller den 15. på en lørdag, søndag eller helligdag, flyttes betalingsfristen til første virkedag etter. I 2027 gjelder det 15. mai, som er en lørdag: fristen blir tirsdag 18. mai, fordi 17. mai er en helligdag. KID og kontonummer står i tilbakemeldingen i Altinn.',
+          text: 'Arbeidsgiveravgift og finansskatt betales per termin på to måneder. Første termin i året (januar–februar) har frist 15. mars, deretter den 15. annenhver måned. Siste termin (november–desember) har frist 15. januar året etter. Faller den 15. på en lørdag, søndag eller helligdag, flyttes betalingsfristen til første virkedag etter. I 2027 gjelder det 15. mai, som er en lørdag: fristen blir tirsdag 18. mai, fordi 17. mai er en helligdag. KID og kontonummer står i tilbakemeldingen i Altinn.',
         },
         {
           title: 'Hvilken måned skal rapporteres?',

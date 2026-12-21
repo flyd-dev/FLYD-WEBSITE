@@ -152,11 +152,12 @@ const tidslinje: { tittel: string; tekst: React.ReactNode }[] = [
     ),
   },
   {
-    tittel: 'Skattemeldingen: legg ved oversikten',
+    tittel: 'Skattemeldingen: legg ved dokumentasjonen',
     tekst: (
       <>
-        En spesifisert oppgave over eiendeler og forpliktelser som er overført, skal legges ved skattemeldingen (
-        <Ekstern href={kilder.fsfin}>skatteforskriften § 11-20-5</Ekstern>).
+        En spesifisert oppgave over eiendeler og forpliktelser som er overført, skal legges ved skattemeldingen. Det samme
+        gjelder dokumentasjon for at aksjeselskapet ble meldt til Foretaksregisteret innen fristen (
+        <Ekstern href={kilder.fsfin}>skatteforskriften §§ 11-20-4 og 11-20-5</Ekstern>).
       </>
     ),
   },
@@ -338,9 +339,10 @@ export default function EnkEllerAsPage() {
                 'Aksjonærregisteroppgave hvert år og egen skattemelding for selskapet.',
                 'A-melding hver måned hvis selskapet betaler lønn, også til deg.',
                 <>
-                  Revisor hvis driftsinntekten er 7 millioner kroner eller mer, balansesummen er 27 millioner kroner eller
-                  mer, eller selskapet har mer enn 10 årsverk (
-                  <Ekstern href={kilder.revisjonsplikt}>Brønnøysundregistrene</Ekstern>).
+                  Revisor er hovedregelen. Selskapet kan velge bort revisjon hvis driftsinntekten er under 7 millioner
+                  kroner, balansesummen er under 27 millioner kroner og det har høyst 10 årsverk (
+                  <Ekstern href={kilder.revisjonsplikt}>Brønnøysundregistrene</Ekstern>,{' '}
+                  <Ekstern href={kilder.aksjeloven76}>aksjeloven § 7-6</Ekstern>).
                 </>,
               ]}
             />

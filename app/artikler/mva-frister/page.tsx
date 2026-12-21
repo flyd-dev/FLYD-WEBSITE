@@ -158,7 +158,7 @@ export default function MvaFristerPage() {
               items={[
                 'Vanlig termin er to måneder. Fristen er én måned og ti dager etter terminen, men 31. august for mai–juni.',
                 'Du leverer og betaler innen samme frist.',
-                'Har du høyst 1 million kroner i mva-pliktig omsetning og uttak i året, kan du søke om årstermin med frist 10. mars.',
+                'Har du høyst 1 million kroner (uten mva) i mva-pliktig omsetning og uttak i året, kan du søke om årstermin med frist 10. mars.',
                 'Mva-meldingen skal leveres også når omsetningen er null.',
                 'Faller fristen på lørdag, søndag eller helligdag, flyttes den til nærmeste virkedag, både for levering og betaling. I 2027 gjelder det 10. april (blir mandag 12. april) og 10. oktober (blir mandag 11. oktober).',
               ]}
@@ -265,7 +265,7 @@ export default function MvaFristerPage() {
             <Punkter
               linje="mint"
               items={[
-                'Mva-pliktig omsetning og uttak er høyst 1 million kroner i kalenderåret.',
+                'Mva-pliktig omsetning og uttak er høyst 1 million kroner i kalenderåret, uten mva.',
                 'Virksomheten har vært registrert i Merverdiavgiftsregisteret i minst 12 måneder.',
                 'Virksomheten har levert mva-meldinger og betalt i tide.',
               ]}
@@ -281,7 +281,8 @@ export default function MvaFristerPage() {
             <h3 className={h3}>Tilbake til annenhver måned</h3>
             <p className={`mt-4 ${brod}`}>
               Vil du gå tilbake til tomånedlige terminer, sier du fra til Skatteetaten. Da må du levere annenhver
-              måned i minst de to neste årene.
+              måned i minst de to neste årene. Går omsetningen over 1 million kroner, har du plikt til å si fra (
+              <Ekstern href={kilder.betaleMva}>Skatteetaten</Ekstern>).
             </p>
 
             <h3 className={h3}>Jordbruk, skogbruk og fiske</h3>
@@ -307,8 +308,8 @@ export default function MvaFristerPage() {
             <Eyebrow>Registrering</Eyebrow>
             <h2 className={`mt-5 ${h2}`}>Når må jeg registrere meg i Merverdi&shy;avgifts&shy;registeret?</h2>
             <p className={`mt-6 ${brod}`}>
-              Du skal registrere virksomheten når salget av mva-pliktige varer og tjenester har passert 50 000 kroner i
-              løpet av en periode på 12 måneder. For veldedige og allmennyttige organisasjoner er grensen 140 000 kroner.
+              Du skal registrere virksomheten når salget av mva-pliktige varer og tjenester har passert 50 000 kroner
+              (uten mva) i løpet av en periode på 12 måneder. For veldedige og allmennyttige organisasjoner er grensen 140 000 kroner.
               Fakturer ikke med merverdiavgift før registreringen er godkjent (
               <Ekstern href={kilder.registrere}>Skatteetaten</Ekstern>).
             </p>

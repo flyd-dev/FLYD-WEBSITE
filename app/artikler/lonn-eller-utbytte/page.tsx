@@ -329,6 +329,12 @@ export default function LonnEllerUtbyttePage() {
               regnskapet for 2026 kan derfor først vedtas i 2027, når årsregnskapet er godkjent.
             </p>
             <p className={`mt-5 ${brod}`}>
+              Har selskapet fri egenkapital igjen etter det sist godkjente årsregnskapet, kan generalforsamlingen vedta et
+              tilleggsutbytte senere. Da trengs ingen mellombalanse, men kravet til forsvarlig egenkapital og likviditet
+              gjelder også her (<Ekstern href={kilder.aksjeloven81}>aksjeloven § 8-1</Ekstern> og{' '}
+              <Ekstern href={kilder.aksjeloven82}>§ 8-2</Ekstern>).
+            </p>
+            <p className={`mt-5 ${brod}`}>
               Vil du ta ut årets overskudd før årsregnskapet er godkjent, må det være et ekstraordinært utbytte på grunnlag av
               en mellombalanse (
               <Ekstern href={kilder.aksjeloven82a}>aksjeloven § 8-2 a</Ekstern>):

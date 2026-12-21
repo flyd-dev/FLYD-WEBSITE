@@ -5,7 +5,8 @@
  * rettighetshavere følger Brønnøysundregistrenes side oppdatert 8.6.2026
  * (14 dager), ikke 31. juli. Spørsmålene brukes både på siden og i
  * FAQPage-JSON-LD. Oppdater `modified`, forsinkelsesgebyret og årstallene hver
- * januar. Satsen for 2027 var ikke publisert hos Brønnøysundregistrene 21.12.2026.
+ * januar. I 2027 er 31. januar en søndag og 31. juli en lørdag (egne avsnitt på
+ * siden). Satsen for 2027 var ikke publisert hos Brønnøysundregistrene 21.12.2026.
  */
 export const fristerAs = {
   path: '/artikler/frister-aksjeselskap/',
@@ -37,6 +38,10 @@ export const kilder = {
   tvangsopplosning: 'https://www.brreg.no/innsending-av-arsregnskap/tvangsopplosning/',
   reelleRettighetshavere: 'https://www.brreg.no/reelle-rettighetshavere/',
   aksjeloven: 'https://lovdata.no/lov/1997-06-13-44/%C2%A75-5',
+  fristberegning: 'https://lovdata.no/lov/2016-05-27-14/%C2%A75-5',
+  domstolloven: 'https://lovdata.no/nav/lov/1915-08-13-5/kap8/%C2%A7149',
+  skattekalender: 'https://www.skatteetaten.no/rss/skattekalender-for-bedrift/',
+  regnskapsloven83: 'https://lovdata.no/lov/1998-07-17-56/%C2%A78-3',
 };
 
 export const fristerFaq: { q: string; a: string }[] = [

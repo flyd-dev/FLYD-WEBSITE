@@ -250,6 +250,15 @@ export default function FristerAksjeselskapPage() {
               innrapporteringen (<Ekstern href={kilder.aksjonarregister}>Skatteetaten</Ekstern>).
             </p>
 
+            <h3 className={h3}>I 2027 er 31. januar en søndag</h3>
+            <p className={`mt-4 ${brod}`}>
+              En frist som ender på en lørdag eller helgedag, forlenges til nærmeste virkedag (
+              <Ekstern href={kilder.fristberegning}>skatteforvaltningsloven § 5-5</Ekstern> og{' '}
+              <Ekstern href={kilder.domstolloven}>domstolloven § 149</Ekstern>). Oppgaven for 2026 kan derfor leveres til og
+              med mandag 1. februar 2027. <Ekstern href={kilder.skattekalender}>Skattekalenderen</Ekstern> til Skatteetaten
+              oppgir likevel 31. januar, så lever helst før helgen.
+            </p>
+
             <h3 className={h3}>Bare via system fra juni 2026</h3>
             <p className={`mt-4 ${brod}`}>
               Fra juni 2026 skal alle aksjeselskap levere aksjonærregisteroppgaven gjennom et regnskaps- eller
@@ -340,6 +349,10 @@ export default function FristerAksjeselskapPage() {
               linje="mint"
               items={[
                 'Fristen kan ikke utsettes.',
+                <>
+                  I 2027 er 31. juli en lørdag. Forsinkelsesgebyret løper hvis regnskapet ikke er sendt før 1. august (
+                  <Ekstern href={kilder.regnskapsloven83}>regnskapsloven § 8-3</Ekstern>), så send det inn før helgen.
+                </>,
                 'Styret er ansvarlig for innsendingen, også når regnskapsfører eller revisor skal sende inn.',
                 'Er årsregnskapet sendt før fristen, kan du rette feil eller mangler innen to uker uten forsinkelsesgebyr. Det gjelder ikke når regnskapet sendes etter fristen.',
                 <>

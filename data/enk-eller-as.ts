@@ -29,6 +29,7 @@ export const kilder = {
   aksjeloven31: 'https://lovdata.no/lov/1997-06-13-44/%C2%A73-1',
   aksjeloven55: 'https://lovdata.no/lov/1997-06-13-44/%C2%A75-5',
   aksjeloven612: 'https://lovdata.no/lov/1997-06-13-44/%C2%A76-12',
+  aksjeloven76: 'https://lovdata.no/lov/1997-06-13-44/%C2%A77-6',
   aksjeloven614: 'https://lovdata.no/lov/1997-06-13-44/%C2%A76-14',
   fsfin: 'https://lovdata.no/forskrift/1999-11-19-1158',
   skatteloven: 'https://lovdata.no/dokument/NL/lov/1999-03-26-14/KAPITTEL_11-2',
@@ -82,6 +83,6 @@ export const enkEllerAsFaq: { q: string; a: string }[] = [
   },
   {
     q: 'Må et AS ha revisor?',
-    a: 'Nei, ikke hvis selskapet er under grensene. Et AS har revisjonsplikt hvis driftsinntekten er 7 millioner kroner eller mer, balansesummen er 27 millioner kroner eller mer, eller selskapet har mer enn 10 årsverk.',
+    a: 'Hovedregelen er at alle aksjeselskap har revisjonsplikt. Er driftsinntekten under 7 millioner kroner, balansesummen under 27 millioner kroner og selskapet har høyst 10 årsverk, kan revisjon velges bort. Det krever et vedtak som registreres i Foretaksregisteret (aksjeloven § 7-6). Noen selskaper har revisjonsplikt uansett størrelse, for eksempel advokatselskap.',
   },
 ];

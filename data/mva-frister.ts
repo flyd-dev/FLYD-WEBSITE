@@ -76,7 +76,7 @@ export const mvaFaq: { q: string; a: string }[] = [
   },
   {
     q: 'Kan jeg levere mva-melding én gang i året?',
-    a: 'Ja, hvis mva-pliktig omsetning og uttak er høyst 1 million kroner i kalenderåret, du har vært registrert i minst 12 måneder og har levert og betalt i tide. Du søker mellom 10. desember og 1. februar, og fristen for meldingen er 10. mars året etter.',
+    a: 'Ja, hvis mva-pliktig omsetning og uttak er høyst 1 million kroner (uten mva) i kalenderåret, du har vært registrert i minst 12 måneder og har levert og betalt i tide. Du søker mellom 10. desember og 1. februar, og fristen for meldingen er 10. mars året etter.',
   },
   {
     q: 'Må jeg levere mva-melding uten omsetning?',
